@@ -1,6 +1,6 @@
 import { MAX_BOX, NEW_PER_DAY, isDue, type Card, type Cards } from "./srs";
 import { ein, sentence, type EinSentence, type Sentence } from "./sentences";
-import { WORDS, meaningOptions, pictureOptions, picturesClash, shuffle, type Rng, type Word } from "./words";
+import { WORDS, wordsOf, meaningOptions, pictureOptions, picturesClash, shuffle, type Level, type Rng, type Word } from "./words";
 
 export type Question =
   | { kind: "intro"; word: Word; isNew: true }
@@ -28,7 +28,7 @@ export function dueWords(cards: Cards, today: string, words = WORDS): Word[] {
 }
 
 export function newWords(cards: Cards, today: string, words = WORDS, rng: Rng = Math.random): Word[] {
-  const doneToday = Object.values(cards).filter((c) => c.introduced === today).length;
+  const doneToday = words.filter((w) => cards[w.id]?.introduced === today).length;
   const room = Math.max(0, NEW_PER_DAY - doneToday);
   return shuffle(words.filter((w) => !cards[w.id]), rng).slice(0, room);
 }
@@ -110,10 +110,10 @@ export function buildBoss(cards: Cards, words = WORDS, rng: Rng = Math.random): 
 
 /** Words for a board of pairs, with no two confusable pictures when `pictures` is set. */
 export function boardWords(
-  n: number, pictures: boolean, topic: string | null, cards: Cards, today: string,
+  n: number, pictures: boolean, level: Level, topic: string | null, cards: Cards, today: string,
   avoid: string[] = [], rng: Rng = Math.random,
 ): Word[] {
-  const usable = WORDS.filter((w) => !pictures || w.image);
+  const usable = wordsOf(level).filter((w) => !pictures || w.image);
   const ranked = practiceWords(usable, cards, today, usable.length, rng, false);
   const rank = (w: Word) => (topic && w.topic !== topic ? 2 : 0) + (avoid.includes(w.id) ? 1 : 0);
   const picked: Word[] = [];
@@ -126,9 +126,9 @@ export function boardWords(
 }
 
 export function buildPractice(
-  mode: "picture" | "type" | "race" | "sentence" | "ein", topic: string | null, cards: Cards, today: string, rng: Rng = Math.random,
+  mode: "picture" | "type" | "race" | "sentence" | "ein", level: Level, topic: string | null, cards: Cards, today: string, rng: Rng = Math.random,
 ): Question[] {
-  const pool = WORDS.filter((w) => !topic || w.topic === topic);
+  const pool = wordsOf(level).filter((w) => !topic || w.topic === topic);
   if (mode === "race")
     return practiceWords(pool.filter((w) => w.article), cards, today, 60, rng).map((word) => ({ kind: "article", word }));
   if (mode === "sentence")

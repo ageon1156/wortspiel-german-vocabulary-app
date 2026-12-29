@@ -1,10 +1,29 @@
 # Please check these
 
-The file `Goethe-Zertifikat_A2_Wortliste.pdf` was not in the folder, so these 100 words were
-chosen from general knowledge of A2 vocabulary. They have **not** been checked against the
-official list, and nothing here has been checked by a native speaker or against a dictionary.
+**How the words were chosen**
+- **B1:** all 100 words are in the official Goethe-Zertifikat B1 word list (2016). Articles and plurals match it.
+- **A2:** the A2 list was not available, so I chose these from general knowledge of A2 vocabulary. The B1 list
+  also contains easier words, so I checked the A2 words against it: every article and plural that it gives
+  matches. "wehtun" isn't an entry there, and "Schreibtisch" only appears inside example sentences.
 
-## Plurals I'm less sure of
+The example sentences, translations and pronunciations are my own. No native speaker has checked them.
+The word list itself is copyrighted, so it isn't stored in this repository.
+
+## B1 words with a catch
+| Word | In the app | Why |
+|---|---|---|
+| Decke | blanket (also: ceiling) | Both meanings are common. |
+| Schloss | castle, palace (also: lock) | Both meanings are common. |
+| Mauer | wall (brick or stone) | An inside wall of a room is "die Wand". |
+| Kanne | pot (for tea or coffee), jug | A cooking pot is "der Topf". |
+| Brille, Schere | glasses / scissors (one pair) | German uses the singular for one pair. |
+| kündigen | to give notice, to cancel | Can also mean "to dismiss someone" (jemandem kündigen). |
+| Werkzeug | tool, tools | The singular often means a whole set of tools. |
+| Schokolade | no plural | "Schokoladen" exists for kinds of chocolate. |
+| Magen | Mägen | "Magen" is also used as the plural. |
+| Bauer | farmer | "Landwirt" is the more formal word. |
+
+## A2 plurals I'm less sure of
 | Word | In the app | Why |
 |---|---|---|
 | Balkon | Balkone | "Balkons" is also used. |
@@ -14,7 +33,7 @@ official list, and nothing here has been checked by a native speaker or against 
 | Geld | none | "Gelder" exists, meaning "funds". Not needed at A2. |
 | Butter, Milch, Fleisch, Fieber | none | Not normally used in the plural. |
 
-## Translations with a catch
+## A2 translations with a catch
 | Word | In the app | Why |
 |---|---|---|
 | Koch | cook, chef | "Chef" in German means "boss", so these two are easy to mix up. |
@@ -36,6 +55,11 @@ find less natural, so tell me if you'd rather not:
 - Das Schiff fährt nach Schweden heute.
 - Im Urlaub liegen wir am Strand gern.
 - Ich habe eine Bewerbung gestern geschrieben.
+- Wer spült das Geschirr heute?
+- Er trinkt immer seinen Tee mit Honig.
+- Wir wollen einen Kuchen am Sonntag backen.
+- Wir schlafen gern im Urlaub in einem Zelt.
+- Wir stehen im Stau seit einer Stunde.
 
 ## Other things to know
 - **Jobs and people:** the app teaches the form for a man (der Arzt, der Kollege). The form for a woman

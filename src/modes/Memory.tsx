@@ -3,24 +3,24 @@ import { boardWords } from "../lib/session";
 import { speak } from "../lib/speech";
 import { dayKey } from "../lib/srs";
 import { finishRound, getProgress } from "../lib/store";
-import { full, shuffle } from "../lib/words";
+import { full, shuffle, type Level } from "../lib/words";
 import { Combo, Results, useScore } from "../score";
 import { Full, LastMatch, Picture, type Last } from "../ui";
 
 const SIZES = [6, 8, 10];
-interface Props { topic: string | null; onExit: () => void }
+interface Props { level: Level; topic: string | null; onExit: () => void }
 
-export function Memory({ topic, onExit }: Props) {
+export function Memory({ level, topic, onExit }: Props) {
   const [stage, setStage] = useState({ size: 0, game: 0 });
-  return <Board key={stage.game} pairs={SIZES[stage.size]} topic={topic} onExit={onExit}
+  return <Board key={stage.game} pairs={SIZES[stage.size]} level={level} topic={topic} onExit={onExit}
     bigger={SIZES[stage.size + 1]}
     onNext={(up) => setStage((s) => ({ size: up ? s.size + 1 : s.size, game: s.game + 1 }))} />;
 }
 
-function Board({ pairs, topic, bigger, onNext, onExit }: {
-  pairs: number; topic: string | null; bigger?: number; onNext: (bigger: boolean) => void; onExit: () => void;
+function Board({ pairs, level, topic, bigger, onNext, onExit }: {
+  pairs: number; level: Level; topic: string | null; bigger?: number; onNext: (bigger: boolean) => void; onExit: () => void;
 }) {
-  const [words] = useState(() => boardWords(pairs, true, topic, getProgress().cards, dayKey()));
+  const [words] = useState(() => boardWords(pairs, true, level, topic, getProgress().cards, dayKey()));
   const cards = useMemo(() => shuffle(words.flatMap((word) => [{ word, side: "picture" }, { word, side: "word" }])), [words]);
   const [open, setOpen] = useState<number[]>([]);
   const [found, setFound] = useState<string[]>([]);

@@ -48,6 +48,11 @@ button:disabled { cursor: default; }
 .hero header { display: flex; justify-content: space-between; align-items: center; }
 .hero h1 { font-size: 40px; line-height: 1.05; font-weight: 800; letter-spacing: -0.02em; }
 .gear { background: none; border: 0; min-height: 44px; padding: 0 4px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.levels { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 16px; background: var(--black); }
+.levels button { min-height: 50px; border: 0; border-radius: 12px; background: none; color: #fff; display: flex; align-items: baseline; justify-content: center; gap: 8px; padding: 10px 8px; }
+.levels b { font-size: 21px; }
+.levels [aria-pressed="true"] { background: var(--yellow); color: var(--black); }
+.hero :focus-visible { outline-color: var(--black); }
 .tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; padding: 14px 0; }
 .tiles span:not(.pic) { aspect-ratio: 4 / 5; background: #fff; border-radius: 12px; display: grid; place-items: center; font-size: clamp(30px, 10vw, 52px); box-shadow: 0 3px 0 #0003; }
 .tiles > :nth-child(1) { transform: rotate(-7deg) translateY(6px); }

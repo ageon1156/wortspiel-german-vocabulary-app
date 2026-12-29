@@ -39,7 +39,7 @@ export const sentence = (word: Word): Sentence => ({ ...split(word.example), eng
 
 // Verb parts that must stand at the very end of their sentence.
 const LAST_VERBS = new Set(
-  "verloren gekauft öffnen zu umziehen an weh mit haben bestellen kommen wehtun gefunden abfahren geschrieben verdienen gebrochen klein".split(" "),
+  "verloren gekauft öffnen schließen rein zu umziehen an weh mit haben bestellen kommen wehtun gefunden abfahren geschrieben verdienen gebrochen klein lassen erhöhen repariert geholfen ausgemacht einrichten vermieten kündigen gegessen gegeben backen abgenommen verschrieben atmen abbiegen gepackt spazieren wechseln besichtigt passiert zeigen arbeiten umsteigen geben entlassen liegen fahren tragen".split(" "),
 );
 
 export function checkOrder(built: string[], word: Word): { ok: boolean; reason: string } {

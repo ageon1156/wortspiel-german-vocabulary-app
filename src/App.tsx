@@ -6,8 +6,8 @@ import {
   type BoardMode, type Mode, type Question, type RoundMode,
 } from "./lib/session";
 import { currentStreak, dayKey, INTERVALS } from "./lib/srs";
-import { couldNotSave, getProgress, useProgress } from "./lib/store";
-import { getWord, TOPICS, WORDS } from "./lib/words";
+import { couldNotSave, getProgress, setProgress, useProgress } from "./lib/store";
+import { LEVELS, TOPICS, wordsOf } from "./lib/words";
 import { levelInfo, topicProgress } from "./lib/xp";
 import { Connect } from "./modes/Connect";
 import { Memory } from "./modes/Memory";
@@ -54,10 +54,11 @@ export function App() {
   const start = (mode: Mode) => {
     const id = Date.now();
     if (mode === "memory" || mode === "connect" || mode === "match") return open({ name: "board", mode, id });
-    const { cards } = getProgress();
-    const questions = mode === "daily" ? buildDaily(cards, dayKey())
-      : mode === "boss" ? buildBoss(cards)
-      : buildPractice(mode, topic, cards, dayKey());
+    const { cards, level } = getProgress();
+    const words = wordsOf(level);
+    const questions = mode === "daily" ? buildDaily(cards, dayKey(), words)
+      : mode === "boss" ? buildBoss(cards, words)
+      : buildPractice(mode, level, topic, cards, dayKey());
     if (questions.length) open({ name: "round", mode, questions, id });
   };
 
@@ -66,7 +67,7 @@ export function App() {
     return <Round key={screen.id} mode={screen.mode} first={screen.questions} onExit={exit}
       onAgain={screen.mode === "daily" ? undefined : () => start(screen.mode)} />;
   if (screen.name === "board") {
-    const props = { topic, onExit: exit, onAgain: () => start(screen.mode) };
+    const props = { level: getProgress().level, topic, onExit: exit, onAgain: () => start(screen.mode) };
     if (screen.mode === "memory") return <Memory key={screen.id} {...props} />;
     if (screen.mode === "connect") return <Connect key={screen.id} {...props} />;
     return <WordMatch key={screen.id} {...props} />;
@@ -86,14 +87,15 @@ function Home({ topic, setTopic, start, openSettings }: {
     return () => document.removeEventListener("visibilitychange", check);
   }, []);
 
-  const due = useMemo(() => dueWords(p.cards, today), [p.cards, today]);
-  const fresh = useMemo(() => newWords(p.cards, today), [p.cards, today]);
+  const words = useMemo(() => wordsOf(p.level), [p.level]);
+  const due = useMemo(() => dueWords(p.cards, today, words), [p.cards, today, words]);
+  const fresh = useMemo(() => newWords(p.cards, today, words), [p.cards, today, words]);
   const tiles = useMemo(
-    () => [...due, ...fresh, ...WORDS].filter((w) => w.image && !w.image.startsWith("icon:")).slice(0, 5),
-    [due, fresh],
+    () => [...due, ...fresh, ...words].filter((w) => w.image && !w.image.startsWith("icon:")).slice(0, 5),
+    [due, fresh, words],
   );
-  const known = Object.entries(p.cards).filter(([id]) => getWord(id));
-  const boxes = INTERVALS.map((_, i) => known.filter(([, c]) => c.box === i + 1).length);
+  const known = words.filter((w) => p.cards[w.id]);
+  const boxes = INTERVALS.map((_, i) => known.filter((w) => p.cards[w.id].box === i + 1).length);
   const streak = currentStreak(p.streak, today);
   const level = levelInfo(p.xp);
   const nothing = due.length + fresh.length === 0;
@@ -106,6 +108,16 @@ function Home({ topic, setTopic, start, openSettings }: {
             <h1>Wortspiel</h1>
             <button className="gear" onClick={openSettings}>Settings</button>
           </header>
+          <div className="levels" role="group" aria-label="Word list">
+            {LEVELS.map((l) => {
+              const waiting = dueWords(p.cards, today, wordsOf(l)).length;
+              return (
+                <button key={l} aria-pressed={p.level === l} onClick={() => setProgress({ ...p, level: l })}>
+                  <b>{l}</b>{waiting > 0 && <span>{waiting} to review</span>}
+                </button>
+              );
+            })}
+          </div>
           <div className="tiles" aria-hidden="true">{tiles.map((w) => <span key={w.id}><Picture word={w} /></span>)}</div>
           <p className="today">
             {nothing ? "All done for today. Your next words come back tomorrow or later."
@@ -116,17 +128,17 @@ function Home({ topic, setTopic, start, openSettings }: {
             <p><b>Level {level.level}</b><span>{level.toNext} XP to level {level.level + 1}</span></p>
             <div className="track"><div style={{ width: `${level.share * 100}%` }} /></div>
           </div>
-          <p className="stats"><span><b>{streak}</b> day streak</span><span><b>{p.xp}</b> XP</span><span><b>{known.length}</b> of {WORDS.length} words met</span></p>
+          <p className="stats"><span><b>{streak}</b> day streak</span><span><b>{p.xp}</b> XP</span><span><b>{known.length}</b> of {words.length} {p.level} words met</span></p>
         </div>
       </section>
 
       {couldNotSave() && <p className="warning" role="alert">This browser isn't letting the app save. Your progress will be lost when you close it.</p>}
 
       <section className="body">
-        <h2>Practise</h2>
+        <h2>Practise {p.level}</h2>
         <div className="topics" role="group" aria-label="Topic">
           {[null, ...TOPICS].map((t) => {
-            const share = Math.round(topicProgress(WORDS.filter((w) => !t || w.topic === t), p.cards) * 100);
+            const share = Math.round(topicProgress(words.filter((w) => !t || w.topic === t), p.cards) * 100);
             return (
               <button key={t ?? "all"} aria-pressed={topic === t} onClick={() => setTopic(t)}>
                 <span className="topicname"><span lang={t ? "de" : undefined}>{t ?? "All topics"}</span><span>{share}%</span></span>
@@ -152,11 +164,11 @@ function Home({ topic, setTopic, start, openSettings }: {
           <span className="pic" aria-hidden="true">🐲</span>
           <span><b>Boss Round</b><br />
             {known.length < BOSS_QUESTIONS
-              ? `Opens when you have met ${BOSS_QUESTIONS} words. ${BOSS_QUESTIONS - known.length} to go.`
-              : `Your ${BOSS_QUESTIONS} weakest words. Get ${BOSS_GOAL} right to win.${p.bossWins ? ` Wins: ${p.bossWins}` : ""}`}</span>
+              ? `Opens when you have met ${BOSS_QUESTIONS} ${p.level} words. ${BOSS_QUESTIONS - known.length} to go.`
+              : `Your ${BOSS_QUESTIONS} weakest ${p.level} words. Get ${BOSS_GOAL} right to win.${p.bossWins ? ` Wins: ${p.bossWins}` : ""}`}</span>
         </button>
 
-        <h2>Your boxes</h2>
+        <h2>Your {p.level} boxes</h2>
         <p className="muted">A right answer moves a word up. A wrong one sends it back to box 1.</p>
         <ol className="boxes">
           {boxes.map((n, i) => (

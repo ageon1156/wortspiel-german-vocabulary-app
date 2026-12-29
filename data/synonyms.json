@@ -1,26 +1,150 @@
 {
-  "aufzug": ["der Lift", "der Fahrstuhl"],
-  "fahrkarte": ["das Ticket", "der Fahrschein"],
-  "handy": ["das Mobiltelefon", "das Smartphone", "das Telefon"],
-  "haehnchen": ["das Huhn"],
-  "schrank": ["der Kleiderschrank"],
-  "bad": ["das Badezimmer"],
-  "treppe": ["die Treppen"],
-  "arzt": ["die Ärztin"],
-  "koch": ["die Köchin"],
-  "polizist": ["die Polizistin"],
-  "lehrer": ["die Lehrerin"],
-  "kollege": ["die Kollegin"],
-  "nachbar": ["die Nachbarin"],
-  "chef": ["die Chefin"],
-  "stift": ["der Kugelschreiber", "der Kuli"],
-  "strassenbahn": ["die Tram"],
-  "fahrrad": ["das Rad"],
-  "flugzeug": ["der Flieger"],
-  "computer": ["der PC"],
-  "ausweis": ["der Personalausweis"],
-  "stelle": ["der Job", "der Arbeitsplatz"],
-  "lecker": ["köstlich"],
-  "urlaub": ["die Ferien"],
-  "stadtplan": ["die Karte"]
+  "aufzug": [
+    "der Lift",
+    "der Fahrstuhl"
+  ],
+  "fahrkarte": [
+    "das Ticket",
+    "der Fahrschein"
+  ],
+  "handy": [
+    "das Mobiltelefon",
+    "das Smartphone",
+    "das Telefon"
+  ],
+  "haehnchen": [
+    "das Huhn"
+  ],
+  "schrank": [
+    "der Kleiderschrank"
+  ],
+  "bad": [
+    "das Badezimmer"
+  ],
+  "treppe": [
+    "die Treppen"
+  ],
+  "arzt": [
+    "die Ärztin"
+  ],
+  "koch": [
+    "die Köchin"
+  ],
+  "polizist": [
+    "die Polizistin"
+  ],
+  "lehrer": [
+    "die Lehrerin"
+  ],
+  "kollege": [
+    "die Kollegin"
+  ],
+  "nachbar": [
+    "die Nachbarin"
+  ],
+  "chef": [
+    "die Chefin"
+  ],
+  "stift": [
+    "der Kugelschreiber",
+    "der Kuli"
+  ],
+  "strassenbahn": [
+    "die Tram"
+  ],
+  "fahrrad": [
+    "das Rad"
+  ],
+  "flugzeug": [
+    "der Flieger"
+  ],
+  "computer": [
+    "der PC"
+  ],
+  "ausweis": [
+    "der Personalausweis"
+  ],
+  "stelle": [
+    "der Job",
+    "der Arbeitsplatz"
+  ],
+  "lecker": [
+    "köstlich"
+  ],
+  "urlaub": [
+    "die Ferien"
+  ],
+  "stadtplan": [
+    "die Karte"
+  ],
+  "topf": [
+    "der Kochtopf"
+  ],
+  "karotte": [
+    "die Möhre",
+    "die Mohrrübe"
+  ],
+  "kanne": [
+    "die Teekanne",
+    "die Kaffeekanne"
+  ],
+  "vermieter": [
+    "die Vermieterin"
+  ],
+  "hausmeister": [
+    "die Hausmeisterin"
+  ],
+  "bauer": [
+    "die Bäuerin",
+    "der Landwirt",
+    "die Landwirtin"
+  ],
+  "mechaniker": [
+    "die Mechanikerin"
+  ],
+  "laerm": [
+    "der Krach"
+  ],
+  "krankenwagen": [
+    "der Rettungswagen"
+  ],
+  "krankenkasse": [
+    "die Krankenversicherung"
+  ],
+  "bildschirm": [
+    "der Monitor"
+  ],
+  "gehalt": [
+    "der Lohn"
+  ],
+  "schloss": [
+    "die Burg"
+  ],
+  "batterie": [
+    "der Akku"
+  ],
+  "mahlzeit": [
+    "das Essen"
+  ],
+  "herd": [
+    "der Ofen"
+  ],
+  "heizung": [
+    "der Heizkörper"
+  ],
+  "entlassen": [
+    "kündigen"
+  ],
+  "magen": [
+    "der Bauch"
+  ],
+  "klingel": [
+    "die Türklingel"
+  ],
+  "rucksack": [
+    "die Tasche"
+  ],
+  "nudel": [
+    "die Pasta"
+  ]
 }

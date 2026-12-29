@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { bumpStreak, dayKey, grade, introduce, keepBox, MAX_BOX, type Cards, type Streak } from "./srs";
 import type { Verdict } from "./answer";
-import type { Word } from "./words";
+import type { Level, Word } from "./words";
 import { comboBonus, EFFECT, xpFor, type Kind } from "./xp";
 
 interface AnswerOptions {
@@ -22,10 +22,12 @@ export interface Progress {
   bestMatch: number;
   bossWins: number;
   autoSpeak: boolean;
+  /** The word list being played. */
+  level: Level;
 }
 
 const empty = (): Progress => ({
-  version: 1, xp: 0, cards: {}, streak: { count: 0, last: null, best: 0 }, bestRace: 0, bestMatch: 0, bossWins: 0, autoSpeak: true,
+  version: 1, xp: 0, cards: {}, streak: { count: 0, last: null, best: 0 }, bestRace: 0, bestMatch: 0, bossWins: 0, autoSpeak: true, level: "A2",
 });
 
 const isDay = (v: unknown): v is string => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
@@ -52,6 +54,7 @@ export function parseProgress(text: string): Progress {
     },
     bestRace: count(raw.bestRace), bestMatch: count(raw.bestMatch), bossWins: count(raw.bossWins),
     autoSpeak: raw.autoSpeak !== false,
+    level: raw.level === "B1" ? "B1" : "A2",
   };
 }
 

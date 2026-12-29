@@ -93,5 +93,100 @@
     "word": "gabel",
     "german": "Mir fehlt noch eine Gabel.",
     "english": "I still need a fork."
+  },
+  {
+    "word": "herd",
+    "german": "Für die Küche brauchen wir einen Herd.",
+    "english": "We need a cooker for the kitchen."
+  },
+  {
+    "word": "spiegel",
+    "german": "Ich suche einen Spiegel für das Bad.",
+    "english": "I'm looking for a mirror for the bathroom."
+  },
+  {
+    "word": "umzug",
+    "german": "Wir planen einen Umzug im Mai.",
+    "english": "We are planning a move in May."
+  },
+  {
+    "word": "kissen",
+    "german": "Ich brauche noch ein Kissen.",
+    "english": "I need another pillow."
+  },
+  {
+    "word": "topf",
+    "german": "Auf dem Herd steht ein Topf.",
+    "english": "There is a pot on the cooker."
+  },
+  {
+    "word": "topf",
+    "german": "Zum Kochen brauche ich einen Topf.",
+    "english": "I need a pot for cooking."
+  },
+  {
+    "word": "notfall",
+    "german": "Kommen Sie schnell, das ist ein Notfall!",
+    "english": "Come quickly, this is an emergency!"
+  },
+  {
+    "word": "stau",
+    "german": "Auf der Autobahn ist ein Stau.",
+    "english": "There is a traffic jam on the motorway."
+  },
+  {
+    "word": "rucksack",
+    "german": "Unter dem Sitz liegt ein Rucksack.",
+    "english": "There is a backpack under the seat."
+  },
+  {
+    "word": "rucksack",
+    "german": "Ich kaufe mir einen Rucksack.",
+    "english": "I'm buying myself a backpack."
+  },
+  {
+    "word": "zelt",
+    "german": "Für die Reise kaufen wir ein Zelt.",
+    "english": "We are buying a tent for the trip."
+  },
+  {
+    "word": "motorrad",
+    "german": "Er hat sich ein Motorrad gekauft.",
+    "english": "He has bought himself a motorbike."
+  },
+  {
+    "word": "bildschirm",
+    "german": "Auf jedem Schreibtisch steht ein Bildschirm.",
+    "english": "There is a screen on every desk."
+  },
+  {
+    "word": "ordner",
+    "german": "Im Regal fehlt ein Ordner.",
+    "english": "There is a folder missing from the shelf."
+  },
+  {
+    "word": "fabrik",
+    "german": "Hier wird eine Fabrik gebaut.",
+    "english": "A factory is being built here."
+  },
+  {
+    "word": "bauer",
+    "german": "In unserem Dorf lebt noch ein Bauer.",
+    "english": "There is still one farmer living in our village."
+  },
+  {
+    "word": "mechaniker",
+    "german": "Heute kommt ein Mechaniker und repariert die Heizung.",
+    "english": "A mechanic is coming today to repair the heating."
+  },
+  {
+    "word": "vertrag",
+    "german": "Sie hat einen Vertrag für zwei Jahre.",
+    "english": "She has a contract for two years."
+  },
+  {
+    "word": "lebenslauf",
+    "german": "Für die Bewerbung brauchst du einen Lebenslauf.",
+    "english": "You need a CV for the application."
   }
 ]

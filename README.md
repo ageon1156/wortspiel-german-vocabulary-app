@@ -1,6 +1,6 @@
 # Wortspiel
 
-A German A2 vocabulary game for one learner. It runs in the browser, works offline once
+A German vocabulary game for one learner, with separate A2 and B1 modes (100 words each). It runs in the browser, works offline once
 installed, and saves progress only on your device.
 
 ## Run it
@@ -56,6 +56,7 @@ Add an entry to `data/words.json`:
 ```json
 {
   "id": "teller",
+  "level": "A2",
   "german": "Teller",
   "article": "der",
   "plural": "Teller",
@@ -70,10 +71,11 @@ Add an entry to `data/words.json`:
 ```
 
 - `id` must be unique. Never change it later, because your progress is stored under it.
+- `level` is `"A2"` or `"B1"`: the mode the word appears in.
 - `article` is `null` for words that aren't nouns. `plural` is `null` if there isn't one.
 - `english` must differ from every other word, because Type It asks for it.
 - `image` is an emoji, `"icon:name"` for the file `src/assets/icons/name.svg`, or `null` if the word is hard to picture.
-- A new `topic` appears in the app by itself. The test that expects 5 topics then needs updating.
+- A new `topic` appears in both modes by itself. The tests that expect 5 topics with 20 words each then need updating.
 
 Four helper files are optional:
 
@@ -88,13 +90,15 @@ Run `npm test` afterwards. It catches missing fields, duplicates and helper entr
 
 ## How learning works
 
+- **A2 and B1** are separate: each has its own words, boxes, topic bars, daily session and boss. XP, level,
+  streak and best scores are shared.
 - **Boxes:** words come back after 1, 2, 4, 8 and 16 days. A right answer moves a due word up one box, at
   most once a day. A wrong answer sends it back to box 1.
 - **"Almost"** (capitals or umlauts) keeps the word in its box and earns half the XP.
 - **der/die/das Race** can move a word down but not up, because it only tests the article.
 - **Memory Pairs, Sentence Builder and ein/eine/einen** earn XP but don't move words, because they
   test memory and grammar rather than the word itself.
-- **New words** only come from the daily session, up to 10 a day.
+- **New words** only come from the daily session, up to 10 a day in each mode.
 - **XP** never goes down. Three or more right answers in a row earn a combo bonus.
 - **Boss Round** takes the 10 weakest words you have met. 8 right answers win.
 

@@ -3,8 +3,12 @@ import conflictsJson from "../../data/picture-conflicts.json";
 import synonymsJson from "../../data/synonyms.json";
 
 export type Article = "der" | "die" | "das";
+export type Level = "A2" | "B1";
+export const LEVELS: Level[] = ["A2", "B1"];
 export interface Word {
   id: string;
+  /** Which word list it belongs to. The two are played as separate modes. */
+  level: Level;
   german: string;
   article: Article | null;
   plural: string | null;
@@ -21,6 +25,7 @@ export const WORDS = wordsJson as Word[];
 export const TOPICS = [...new Set(WORDS.map((w) => w.topic))];
 export const SYNONYMS = synonymsJson as Record<string, string[]>;
 const CONFLICTS = conflictsJson as string[][];
+export const wordsOf = (level: Level) => WORDS.filter((w) => w.level === level);
 const byId = new Map(WORDS.map((w) => [w.id, w]));
 
 export const getWord = (id: string) => byId.get(id);
@@ -44,7 +49,7 @@ export function shuffle<T>(items: readonly T[], rng: Rng = Math.random): T[] {
 
 /** The word plus others whose pictures cannot be confused with it or each other. */
 export function pictureOptions(word: Word, count = 4, rng: Rng = Math.random, words = WORDS): Word[] {
-  const others = shuffle(words.filter((w) => w.image && w.id !== word.id), rng);
+  const others = shuffle(words.filter((w) => w.image && w.level === word.level && w.id !== word.id), rng);
   // Same-topic words first: they make a more useful question.
   others.sort((a, b) => Number(b.topic === word.topic) - Number(a.topic === word.topic));
   const picked = [word];
@@ -57,7 +62,7 @@ export function pictureOptions(word: Word, count = 4, rng: Rng = Math.random, wo
 
 /** The word plus others of the same kind, for choosing the English meaning. */
 export function meaningOptions(word: Word, count = 4, rng: Rng = Math.random): Word[] {
-  const others = shuffle(WORDS.filter((w) => w.id !== word.id), rng);
+  const others = shuffle(wordsOf(word.level).filter((w) => w.id !== word.id), rng);
   const score = (w: Word) => Number(w.wordType === word.wordType) * 2 + Number(w.topic === word.topic);
   others.sort((a, b) => score(b) - score(a));
   return shuffle([word, ...others.slice(0, count - 1)], rng);

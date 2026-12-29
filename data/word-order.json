@@ -3,10 +3,7 @@
     "Wir suchen in Berlin eine Wohnung."
   ],
   "fenster": [
-    "Kannst du das Fenster bitte öffnen?"
-  ],
-  "tuer": [
-    "Mach die Tür bitte zu!"
+    "Kannst du das Fenster bitte schließen?"
   ],
   "schrank": [
     "Ich habe für meine Kleidung einen Schrank gekauft."
@@ -105,5 +102,112 @@
   ],
   "bewerbung": [
     "Ich habe eine Bewerbung gestern geschrieben."
+  ],
+  "heizung": [
+    "Die Heizung funktioniert nicht mehr seit gestern."
+  ],
+  "geschirr": [
+    "Wer spült das Geschirr heute?"
+  ],
+  "steckdose": [
+    "Gibt es hier für mein Handy eine Steckdose?",
+    "Gibt es eine Steckdose hier für mein Handy?",
+    "Gibt es eine Steckdose für mein Handy hier?"
+  ],
+  "klingel": [
+    "Die Klingel ist kaputt, klopfen Sie bitte laut."
+  ],
+  "vermieten": [
+    "Sie möchte an eine Studentin das Zimmer vermieten."
+  ],
+  "kuendigen": [
+    "Ich möchte zum Jahresende meinen Vertrag kündigen."
+  ],
+  "pfanne": [
+    "Erhitzen Sie in einer Pfanne etwas Öl."
+  ],
+  "nudel": [
+    "Die Kinder essen Nudeln am liebsten."
+  ],
+  "karotte": [
+    "Ich schneide für den Salat eine Karotte."
+  ],
+  "honig": [
+    "Er trinkt immer seinen Tee mit Honig."
+  ],
+  "schokolade": [
+    "Sie hat allein die ganze Schokolade gegessen."
+  ],
+  "mahlzeit": [
+    "Das Frühstück ist die wichtigste Mahlzeit für mich."
+  ],
+  "ernaehrung": [
+    "Eine gesunde Ernährung ist wichtig für Kinder."
+  ],
+  "backen": [
+    "Wir wollen einen Kuchen am Sonntag backen."
+  ],
+  "krankenwagen": [
+    "Rufen Sie schnell bitte einen Krankenwagen!"
+  ],
+  "pflaster": [
+    "Ich brauche für meinen Finger ein Pflaster."
+  ],
+  "herz": [
+    "Mein Herz schlägt sehr schnell beim Sport."
+  ],
+  "grippe": [
+    "Er liegt im Bett mit Grippe."
+  ],
+  "notfall": [
+    "Wählen Sie die Nummer 112 im Notfall."
+  ],
+  "atmen": [
+    "Er kann schlecht atmen und hat Schnupfen."
+  ],
+  "faehre": [
+    "Die Fähre fährt jede Stunde zur Insel."
+  ],
+  "zelt": [
+    "Wir schlafen gern im Urlaub in einem Zelt."
+  ],
+  "wald": [
+    "Sonntags gehen wir im Wald oft spazieren."
+  ],
+  "schloss": [
+    "Wir haben ein Schloss in Bayern besichtigt."
+  ],
+  "tankstelle": [
+    "Gibt es eine Tankstelle in der Nähe?"
+  ],
+  "stau": [
+    "Wir stehen im Stau seit einer Stunde."
+  ],
+  "schere": [
+    "Kannst du mir die Schere kurz geben?"
+  ],
+  "ordner": [
+    "Speichern Sie in diesem Ordner die Datei."
+  ],
+  "feuerwehr": [
+    "Es brennt, ruf die Feuerwehr schnell!"
+  ],
+  "bauer": [
+    "Der Bauer verkauft auf dem Markt seine Eier."
+  ],
+  "mechaniker": [
+    "Der Mechaniker hat schnell mein Auto repariert."
+  ],
+  "vorstellungsgespraech": [
+    "Morgen habe ich bei einer Bank ein Vorstellungsgespräch."
+  ],
+  "lebenslauf": [
+    "Schicken Sie uns Ihren Lebenslauf bitte."
+  ],
+  "erfahrung": [
+    "Haben Sie mit dieser Arbeit schon Erfahrung?"
+  ],
+  "selbststaendig": [
+    "Sie arbeitet jetzt selbstständig und hat gekündigt."
   ]
 }

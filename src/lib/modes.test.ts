@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import extra from "../../data/ein-sentences.json";
-import { boardWords, buildBoss, buildPractice, weakness } from "./session";
+import { boardWords, buildBoss, buildDaily, buildPractice, newWords, weakness } from "./session";
 import { OTHER_ORDERS, checkOrder, ein, einReason, sentence } from "./sentences";
-import type { Card } from "./srs";
-import { WORDS, getWord, meaningOptions, picturesClash, TOPICS } from "./words";
+import { introduce, type Card } from "./srs";
+import { parseProgress } from "./store";
+import { LEVELS, WORDS, getWord, meaningOptions, picturesClash, TOPICS, wordsOf } from "./words";
+import { articleReason } from "./articleReason";
 import { comboBonus, levelInfo, nextCombo, topicProgress } from "./xp";
 
 const D = "2026-03-10";
@@ -17,9 +19,11 @@ describe("ein, eine, einen", () => {
   });
   it("uses every extra sentence and has plenty of each answer", () => {
     for (const e of extra) expect(ein(getWord(e.word)!).some((i) => i.before + i.gap + i.after === e.german), e.german).toBe(true);
-    const derEin = all.filter(({ w, item }) => w.article === "der" && item.gap === "ein").length;
-    expect(derEin).toBeGreaterThanOrEqual(8);
-    for (const g of ["ein", "eine", "einen"]) expect(all.filter((x) => x.item.gap === g).length).toBeGreaterThanOrEqual(10);
+    for (const level of LEVELS) {
+      const here = all.filter(({ w }) => w.level === level);
+      expect(here.filter(({ w, item }) => w.article === "der" && item.gap === "ein").length).toBeGreaterThanOrEqual(8);
+      for (const g of ["ein", "eine", "einen"]) expect(here.filter((x) => x.item.gap === g).length, `${level} ${g}`).toBeGreaterThanOrEqual(10);
+    }
   });
   it("explains the change from ein to einen", () => {
     expect(einReason(getWord("stuhl")!, "einen")).toContain("accusative");
@@ -68,9 +72,10 @@ describe("Boss Round", () => {
 
 describe("boards and options", () => {
   it("fills 10-pair boards in every topic without confusable pictures", () => {
-    for (const topic of [null, ...TOPICS])
+    for (const level of LEVELS) for (const topic of [null, ...TOPICS])
       for (let run = 0; run < 30; run++) {
-        const b = boardWords(10, true, topic, {}, D);
+        const b = boardWords(10, true, level, topic, {}, D);
+        expect(b.every((w) => w.level === level)).toBe(true);
         expect(new Set(b).size).toBe(10);
         b.forEach((x, i) => b.slice(i + 1).forEach((y) => expect(picturesClash(x, y)).toBe(false)));
       }
@@ -83,9 +88,9 @@ describe("boards and options", () => {
     }
   });
   it("builds every practice mode for every topic", () => {
-    for (const topic of [null, ...TOPICS])
+    for (const level of LEVELS) for (const topic of [null, ...TOPICS])
       for (const m of ["picture", "type", "race", "sentence", "ein"] as const)
-        expect(buildPractice(m, topic, {}, D).length, `${m} ${topic}`).toBeGreaterThanOrEqual(5);
+        expect(buildPractice(m, level, topic, {}, D).length, `${m} ${level} ${topic}`).toBeGreaterThanOrEqual(5);
   });
 });
 
@@ -102,5 +107,39 @@ describe("levels, combo and topic progress", () => {
     const words = WORDS.slice(0, 2);
     expect(topicProgress(words, {})).toBe(0);
     expect(topicProgress(words, { [words[0].id]: card({ box: 5 }) })).toBe(0.5);
+  });
+});
+
+describe("A2 and B1 are separate", () => {
+  const a2 = wordsOf("A2"), b1 = wordsOf("B1");
+  it("both have words in every topic", () => {
+    for (const words of [a2, b1]) for (const t of TOPICS) expect(words.filter((w) => w.topic === t).length).toBe(20);
+  });
+  it("sessions, options and the boss never mix them", () => {
+    const cards = Object.fromEntries(WORDS.map((w, i) => [w.id, card({ due: i % 2 ? D : "2026-04-01" })]));
+    for (const level of LEVELS) {
+      const words = wordsOf(level);
+      const all = [...buildDaily({}, D, words), ...buildDaily(cards, D, words), ...buildBoss(cards, words),
+        ...(["picture", "type", "race", "sentence", "ein"] as const).flatMap((m) => buildPractice(m, level, null, cards, D))];
+      for (const q of all) {
+        expect(q.word.level).toBe(level);
+        if ("options" in q) expect(q.options.every((o) => o.level === level)).toBe(true);
+      }
+    }
+  });
+  it("each has its own 10 new words a day", () => {
+    const cards = Object.fromEntries(a2.slice(0, 10).map((w) => [w.id, introduce(D)]));
+    expect(newWords(cards, D, a2)).toHaveLength(0);
+    expect(newWords(cards, D, b1)).toHaveLength(10);
+  });
+  it("old saved progress opens in A2 and keeps its cards", () => {
+    const old = parseProgress(JSON.stringify({ version: 1, xp: 5, cards: { zug: card() } }));
+    expect(old).toMatchObject({ level: "A2", xp: 5, cards: { zug: { box: 1 } } });
+  });
+  it("article rules never contradict the article", () => {
+    for (const w of WORDS.filter((x) => x.article)) {
+      const said = articleReason(w).match(/always (der|die|das)/);
+      if (said) expect(said[1], w.id).toBe(w.article);
+    }
   });
 });

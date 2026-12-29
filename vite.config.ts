@@ -12,7 +12,7 @@ export default defineConfig({
       manifest: {
         name: "Wortspiel",
         short_name: "Wortspiel",
-        description: "A German A2 vocabulary game",
+        description: "A German A2 and B1 vocabulary game",
         lang: "en",
         display: "standalone",
         start_url: "./",

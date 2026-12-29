@@ -22,5 +22,17 @@
   ["krankenhaus", "hotel"],
   ["flugzeug", "flughafen"],
   ["zug", "bahnhof", "strassenbahn", "bus"],
-  ["brief", "stift"]
+  ["brief", "stift"],
+  ["pfanne", "topf", "herd"],
+  ["topf", "kanne"],
+  ["spritze", "blut"],
+  ["blut", "herz"],
+  ["werkzeug", "mechaniker"],
+  ["tastatur", "bildschirm"],
+  ["krankenwagen", "feuerwehr"],
+  ["autobahn", "bruecke"],
+  ["autobahn", "ampel"],
+  ["baustelle", "fabrik"],
+  ["steckdose", "klingel"],
+  ["faehre", "insel"]
 ]

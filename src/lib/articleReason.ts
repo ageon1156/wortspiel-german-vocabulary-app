@@ -4,9 +4,12 @@ import type { Article, Word } from "./words";
 const LAST_PARTS: [string, Article][] = [
   ["schrank", "der"], ["bahn", "die"], ["hof", "der"], ["hafen", "der"], ["karte", "die"],
   ["rad", "das"], ["plan", "der"], ["haus", "das"], ["tisch", "der"], ["zeug", "das"],
-  ["zug", "der"], ["zimmer", "das"],
+  ["zug", "der"], ["zimmer", "das"], ["wagen", "der"], ["sack", "der"], ["lauf", "der"], ["gespräch", "das"],
+  ["schirm", "der"], ["fall", "der"], ["geld", "das"], ["zeit", "die"], ["dose", "die"], ["stunde", "die"],
+  ["kasse", "die"], ["stelle", "die"], ["land", "das"],
 ];
-const PEOPLE = new Set(["arzt", "nachbar", "kollege", "chef", "koch", "polizist", "lehrer"]);
+const PEOPLE = new Set(["arzt", "nachbar", "kollege", "chef", "koch", "polizist", "lehrer",
+  "vermieter", "hausmeister", "bauer", "mechaniker"]);
 const DEVICES = new Set(["drucker", "computer"]);
 
 /** One plain-English line on why a noun is der, die or das. */
@@ -21,6 +24,7 @@ export function articleReason(word: Word): string {
       return `The last part of a long word decides: ${art} ${last}, so ${art} ${german}.`;
     }
   if (article === "die" && g.endsWith("ung")) return "Words ending in -ung are always die.";
+  if (article === "die" && g.endsWith("ion")) return "Words ending in -ion are always die.";
   if (article === "das" && /(chen|lein)$/.test(g)) return "Words ending in -chen are always das.";
   if (PEOPLE.has(word.id))
     return "The basic word for a man or his job is der. For a woman it changes, often to die …-in.";

@@ -3,18 +3,18 @@ import { boardWords } from "../lib/session";
 import { speak } from "../lib/speech";
 import { dayKey } from "../lib/srs";
 import { finishRound, getProgress } from "../lib/store";
-import { full, type Word } from "../lib/words";
+import { full, type Level, type Word } from "../lib/words";
 import { Combo, Results, useScore } from "../score";
 import { LastMatch, type Last } from "../ui";
 import { PairBoard } from "./PairBoard";
 
 const BOARDS = 3;
 const PAIRS = 5;
-interface Props { topic: string | null; onExit: () => void; onAgain: () => void }
+interface Props { level: Level; topic: string | null; onExit: () => void; onAgain: () => void }
 
-export function Connect({ topic, onExit, onAgain }: Props) {
+export function Connect({ level, topic, onExit, onAgain }: Props) {
   const [board, setBoard] = useState(0);
-  const [words, setWords] = useState(() => boardWords(PAIRS, true, topic, getProgress().cards, dayKey()));
+  const [words, setWords] = useState(() => boardWords(PAIRS, true, level, topic, getProgress().cards, dayKey()));
   const [used, setUsed] = useState<string[]>([]);
   const [left, setLeft] = useState(PAIRS);
   const [last, setLast] = useState<Last | null>(null);
@@ -36,7 +36,7 @@ export function Connect({ topic, onExit, onAgain }: Props) {
     }
     const seen = [...used, ...words.map((w) => w.id)];
     setUsed(seen);
-    setWords(boardWords(PAIRS, true, topic, getProgress().cards, dayKey(), seen));
+    setWords(boardWords(PAIRS, true, level, topic, getProgress().cards, dayKey(), seen));
     setBoard(board + 1);
     setLeft(PAIRS);
     setLast(null);

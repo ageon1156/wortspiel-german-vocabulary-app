@@ -3,7 +3,7 @@ import { boardWords } from "../lib/session";
 import { speak } from "../lib/speech";
 import { dayKey } from "../lib/srs";
 import { finishRound, getProgress } from "../lib/store";
-import { full, type Word } from "../lib/words";
+import { full, type Level, type Word } from "../lib/words";
 import { Combo, Results, useScore } from "../score";
 import { LastMatch, type Last } from "../ui";
 import { PairBoard } from "./PairBoard";
@@ -11,11 +11,11 @@ import { PairBoard } from "./PairBoard";
 export const MATCH_SECONDS = 60;
 const PAIRS = 5;
 const READING_MS = 2000;
-interface Props { topic: string | null; onExit: () => void; onAgain: () => void }
+interface Props { level: Level; topic: string | null; onExit: () => void; onAgain: () => void }
 
-export function WordMatch({ topic, onExit, onAgain }: Props) {
+export function WordMatch({ level, topic, onExit, onAgain }: Props) {
   const [board, setBoard] = useState(0);
-  const [words, setWords] = useState(() => boardWords(PAIRS, false, topic, getProgress().cards, dayKey()));
+  const [words, setWords] = useState(() => boardWords(PAIRS, false, level, topic, getProgress().cards, dayKey()));
   const used = useRef<string[]>([]);
   const [time, setTime] = useState(MATCH_SECONDS);
   const [last, setLast] = useState<Last | null>(null);
@@ -56,7 +56,7 @@ export function WordMatch({ topic, onExit, onAgain }: Props) {
       const seen = [...used.current, ...words.map((w) => w.id)];
       // Start over once most words of this pool have been shown.
       used.current = seen.length >= (topic ? 15 : 60) ? words.map((w) => w.id) : seen;
-      setWords(boardWords(PAIRS, false, topic, getProgress().cards, dayKey(), used.current));
+      setWords(boardWords(PAIRS, false, level, topic, getProgress().cards, dayKey(), used.current));
       setBoard((b) => b + 1);
     }
   };
