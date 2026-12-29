@@ -22,7 +22,7 @@ export interface Word {
 }
 
 export const WORDS = wordsJson as Word[];
-export const TOPICS = [...new Set(WORDS.map((w) => w.topic))];
+export const topicsOf = (level: Level) => [...new Set(wordsOf(level).map((w) => w.topic))];
 export const SYNONYMS = synonymsJson as Record<string, string[]>;
 const CONFLICTS = conflictsJson as string[][];
 export const wordsOf = (level: Level) => WORDS.filter((w) => w.level === level);

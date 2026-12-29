@@ -55,7 +55,8 @@ describe("wrong", () => {
     expect(verdict("die umziehen", "umziehen")).toBe("wrong");
   });
   it("always gives a reason", () => {
-    for (const w of WORDS) {
+    // "die Verwandte" is right for a woman, so it earns a hint instead.
+    for (const w of WORDS.filter((x) => !["verwandte", "jugendliche"].includes(x.id))) {
       const r = checkAnswer(w.article ? `${w.article === "der" ? "die" : "der"} ${w.german}` : "xyz", w);
       expect(r.verdict, w.id).toBe("wrong");
       expect(r.reason.length, w.id).toBeGreaterThan(10);

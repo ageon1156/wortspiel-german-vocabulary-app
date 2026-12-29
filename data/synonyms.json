@@ -146,5 +146,274 @@
   ],
   "nudel": [
     "die Pasta"
+  ],
+  "enkel": [
+    "die Enkelin",
+    "das Enkelkind"
+  ],
+  "partner": [
+    "die Partnerin"
+  ],
+  "verwandte": [
+    "die Verwandte"
+  ],
+  "jugendliche": [
+    "die Jugendliche",
+    "der Teenager"
+  ],
+  "schueler": [
+    "die Schülerin"
+  ],
+  "verkaeufer": [
+    "die Verkäuferin"
+  ],
+  "kunde": [
+    "die Kundin"
+  ],
+  "gast": [
+    "der Besucher"
+  ],
+  "fest": [
+    "die Feier",
+    "die Party"
+  ],
+  "pullover": [
+    "der Pulli"
+  ],
+  "muetze": [
+    "die Kappe"
+  ],
+  "tasche": [
+    "die Handtasche"
+  ],
+  "tuete": [
+    "der Beutel"
+  ],
+  "quittung": [
+    "der Kassenzettel",
+    "der Bon",
+    "der Kassenbon"
+  ],
+  "kasse": [
+    "die Kassa"
+  ],
+  "muell": [
+    "der Abfall"
+  ],
+  "bild": [
+    "das Gemälde"
+  ],
+  "fahrt": [
+    "die Reise"
+  ],
+  "meer": [
+    "die See",
+    "der Ozean"
+  ],
+  "baeckerei": [
+    "der Bäcker"
+  ],
+  "universitaet": [
+    "die Uni",
+    "die Hochschule"
+  ],
+  "bibliothek": [
+    "die Bücherei"
+  ],
+  "kindergarten": [
+    "die Kita"
+  ],
+  "pruefung": [
+    "das Examen",
+    "der Test"
+  ],
+  "gewitter": [
+    "das Unwetter"
+  ],
+  "bezahlen": [
+    "zahlen"
+  ],
+  "schwierig": [
+    "schwer"
+  ],
+  "einfach": [
+    "leicht"
+  ],
+  "guenstig": [
+    "billig",
+    "preiswert"
+  ],
+  "geoeffnet": [
+    "offen",
+    "auf"
+  ],
+  "oeffnen": [
+    "aufmachen"
+  ],
+  "schliessen": [
+    "zumachen"
+  ],
+  "benutzen": [
+    "verwenden"
+  ],
+  "anrufen": [
+    "telefonieren"
+  ],
+  "putzen": [
+    "sauber machen"
+  ],
+  "versuchen": [
+    "probieren"
+  ],
+  "wuetend": [
+    "böse",
+    "sauer"
+  ],
+  "deshalb": [
+    "deswegen",
+    "darum",
+    "daher"
+  ],
+  "trotzdem": [
+    "dennoch"
+  ],
+  "weil": [
+    "denn",
+    "da"
+  ],
+  "vielleicht": [
+    "eventuell"
+  ],
+  "endlich": [
+    "schließlich"
+  ],
+  "lernen": [
+    "studieren"
+  ],
+  "reparieren": [
+    "in Ordnung bringen"
+  ],
+  "teilnehmer": [
+    "die Teilnehmerin"
+  ],
+  "journalist": [
+    "die Journalistin"
+  ],
+  "schriftsteller": [
+    "die Schriftstellerin",
+    "der Autor",
+    "die Autorin"
+  ],
+  "schauspieler": [
+    "die Schauspielerin"
+  ],
+  "zeuge": [
+    "die Zeugin"
+  ],
+  "dieb": [
+    "die Diebin"
+  ],
+  "kugelschreiber": [
+    "der Kuli",
+    "der Stift"
+  ],
+  "rechner": [
+    "der Taschenrechner",
+    "der Computer"
+  ],
+  "vortrag": [
+    "das Referat",
+    "die Präsentation"
+  ],
+  "fernseher": [
+    "das Fernsehgerät"
+  ],
+  "abfall": [
+    "der Müll"
+  ],
+  "strom": [
+    "die Elektrizität"
+  ],
+  "publikum": [
+    "die Zuschauer"
+  ],
+  "sendung": [
+    "das Programm"
+  ],
+  "anzeige": [
+    "die Annonce",
+    "das Inserat"
+  ],
+  "bescheinigung": [
+    "das Attest",
+    "die Bestätigung"
+  ],
+  "paket": [
+    "das Päckchen"
+  ],
+  "umschlag": [
+    "der Briefumschlag"
+  ],
+  "konto": [
+    "das Bankkonto"
+  ],
+  "behoerde": [
+    "das Amt"
+  ],
+  "amt": [
+    "die Behörde"
+  ],
+  "grundschule": [
+    "die Volksschule"
+  ],
+  "gelegenheit": [
+    "die Chance",
+    "die Möglichkeit"
+  ],
+  "ergebnis": [
+    "das Resultat"
+  ],
+  "sich-fuerchten": [
+    "Angst haben"
+  ],
+  "sich-anmelden": [
+    "sich registrieren",
+    "sich einschreiben"
+  ],
+  "teilnehmen": [
+    "mitmachen"
+  ],
+  "begabt": [
+    "talentiert"
+  ],
+  "wegen": [
+    "aufgrund"
+  ],
+  "statt": [
+    "anstatt"
+  ],
+  "falls": [
+    "wenn"
+  ],
+  "ausserdem": [
+    "zusätzlich"
+  ],
+  "jedoch": [
+    "aber",
+    "allerdings"
+  ],
+  "schliesslich": [
+    "am Ende",
+    "zum Schluss",
+    "endlich"
+  ],
+  "inzwischen": [
+    "mittlerweile"
+  ],
+  "vermuten": [
+    "annehmen"
+  ],
+  "sich-streiten": [
+    "streiten"
   ]
 }

@@ -3,8 +3,9 @@ import { STORY_GAPS, buildStoryQuiz } from "./session";
 import { introduce, type Cards } from "./srs";
 import { STORIES, gapFor, plain, storyWords } from "./stories";
 import { parseProgress } from "./store";
-import { LEVELS, TOPICS, getWord, wordsOf } from "./words";
+import { LEVELS, getWord, wordsOf } from "./words";
 
+const TOPICS = ["Wohnung", "Essen", "Arzt", "Reisen", "Arbeit"];
 const D = "2026-03-10";
 
 describe("stories", () => {

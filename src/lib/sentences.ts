@@ -1,6 +1,6 @@
 import einJson from "../../data/ein-sentences.json";
 import orderJson from "../../data/word-order.json";
-import type { Word } from "./words";
+import { WORDS, type Word } from "./words";
 
 export type Ein = "ein" | "eine" | "einen";
 export interface EinSentence { before: string; gap: Ein; after: string; english: string }
@@ -38,9 +38,20 @@ const split = (text: string) => {
 export const sentence = (word: Word): Sentence => ({ ...split(word.example), english: word.exampleEnglish });
 
 // Verb parts that must stand at the very end of their sentence.
-const LAST_VERBS = new Set(
-  "verloren gekauft öffnen schließen rein zu umziehen an weh mit haben bestellen kommen wehtun gefunden abfahren geschrieben verdienen gebrochen klein lassen erhöhen repariert geholfen ausgemacht einrichten vermieten kündigen gegessen gegeben backen abgenommen verschrieben atmen abbiegen gepackt spazieren wechseln besichtigt passiert zeigen arbeiten umsteigen geben entlassen liegen fahren tragen".split(" "),
-);
+const LAST_VERBS = new Set([
+  ...WORDS.filter((w) => w.wordType === "verb").map((w) => w.german.replace("sich ", "")),
+  ...`verloren gekauft öffnen schließen rein zu umziehen an weh mit haben bestellen kommen wehtun gefunden abfahren geschrieben verdienen gebrochen klein lassen erhöhen repariert geholfen ausgemacht einrichten vermieten kündigen gegessen gegeben backen abgenommen verschrieben atmen abbiegen gepackt spazieren wechseln besichtigt passiert zeigen arbeiten umsteigen geben entlassen liegen fahren tragen angenommen aufgenommen beschrieben bekommen bringen einladen eingeschlagen eröffnen essen entschieden entstanden finden
+geflohen gehört geliehen gemacht gemietet geschenkt gesehen gelesen geschlafen gestochen gezogen halten kaufen machen mieten reisen
+runterbringen umgeworfen unterschrieben vergessen weggenommen werden zerstört bezahlen trinken üben`.split(/\s+/),
+]);
+
+/** Linking words that send the doing word to the end. */
+const TO_THE_END = new Set("weil dass wenn obwohl damit bevor nachdem falls sobald".split(" "));
+/** The linking word, when it opens the last part of the sentence. */
+const linkIn = (tokens: string[]) => {
+  const at = tokens.findLastIndex((t) => t.endsWith(","));
+  return at >= 0 && TO_THE_END.has(tokens[at + 1]) ? tokens[at + 1] : null;
+};
 
 export function checkOrder(built: string[], word: Word): { ok: boolean; reason: string } {
   const { tokens, end } = split(word.example);
@@ -50,6 +61,9 @@ export function checkOrder(built: string[], word: Word): { ok: boolean; reason: 
     return { ok: true, reason: "This order works too. The one below is a little more usual." };
 
   const last = tokens[tokens.length - 1];
+  const link = linkIn(tokens);
+  if (link && built[built.length - 1] !== last)
+    return { ok: false, reason: `After ${link}, the doing word (verb) goes to the end: … ${last}${end}` };
   if (LAST_VERBS.has(last) && built[built.length - 1] !== last)
     return { ok: false, reason: `The second part of the doing word (verb) goes to the end: … ${last}${end}` };
   if (built[0] !== tokens[0])

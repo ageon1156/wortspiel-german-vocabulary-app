@@ -209,5 +209,229 @@
   ],
   "selbststaendig": [
     "Sie arbeitet jetzt selbstständig und hat gekündigt."
+  ],
+  "fach": [
+    "Mathematik war mein liebstes Fach früher."
+  ],
+  "fortschritt": [
+    "Du hast große Fortschritte in Deutsch gemacht."
+  ],
+  "wissenschaft": [
+    "Die Wissenschaft hat noch keine Antwort darauf."
+  ],
+  "beispiel": [
+    "Können Sie mir ein Beispiel dafür geben?"
+  ],
+  "lineal": [
+    "Zeichne bitte die Linie mit einem Lineal.",
+    "Zeichne die Linie mit einem Lineal bitte."
+  ],
+  "korrigieren": [
+    "Kannst du meinen Brief bitte korrigieren?"
+  ],
+  "kueste": [
+    "Wir haben ein Haus an der Küste gemietet."
+  ],
+  "radio": [
+    "In der Küche läuft das Radio den ganzen Tag."
+  ],
+  "passwort": [
+    "Ich habe mein Passwort schon wieder vergessen."
+  ],
+  "schriftsteller": [
+    "Der Schriftsteller liest aus seinem neuen Buch heute."
+  ],
+  "titel": [
+    "Wie war der Titel des Films noch einmal?"
+  ],
+  "taste": [
+    "Drücken Sie die rote Taste bitte."
+  ],
+  "veroeffentlichen": [
+    "Die Zeitung will morgen das Interview veröffentlichen."
+  ],
+  "laune": [
+    "Der Chef hat schlechte Laune heute."
+  ],
+  "beziehung": [
+    "Die beiden führen eine glückliche Beziehung seit Jahren."
+  ],
+  "respekt": [
+    "Vor meinem Großvater hatte ich großen Respekt immer."
+  ],
+  "sich-streiten": [
+    "Müsst ihr euch jeden Tag wirklich streiten?"
+  ],
+  "bescheinigung": [
+    "Der Arbeitgeber verlangt vom Arzt eine Bescheinigung."
+  ],
+  "polizei": [
+    "Nach dem Unfall kam die Polizei sofort."
+  ],
+  "konto": [
+    "Ich möchte ein Konto bei Ihrer Bank eröffnen."
+  ],
+  "briefkasten": [
+    "Wo ist der nächste Briefkasten hier?"
+  ],
+  "paket": [
+    "Der Nachbar hat für dich ein Paket angenommen."
+  ],
+  "ueberweisen": [
+    "Bitte überweisen Sie bis Montag den Betrag."
+  ],
+  "beantragen": [
+    "Sie können auch das Visum online beantragen.",
+    "Sie können das Visum online auch beantragen."
+  ],
+  "entscheidung": [
+    "Das war eine schwere Entscheidung für uns."
+  ],
+  "damit": [
+    "Ich spreche langsam, damit alle mich verstehen."
+  ],
+  "bevor": [
+    "Ruf bitte mich an, bevor du losfährst."
+  ],
+  "seitdem": [
+    "Seitdem haben wir von ihm nichts mehr gehört."
+  ],
+  "schliesslich": [
+    "Nach langem Suchen fand sie den Schlüssel schließlich."
+  ],
+  "ploetzlich": [
+    "Mitten im Film ging das Licht plötzlich aus."
+  ],
+  "wahrscheinlich": [
+    "Morgen wird es den ganzen Tag wahrscheinlich regnen."
+  ],
+  "enkel": [
+    "Mein Opa spielt Fußball mit seinem Enkel."
+  ],
+  "feiern": [
+    "Wir möchten zusammen am Samstag feiern."
+  ],
+  "geschenk": [
+    "Ich suche für meinen Bruder ein Geschenk."
+  ],
+  "kleid": [
+    "Sie hat sich für die Party ein Kleid gekauft."
+  ],
+  "handschuh": [
+    "Ich habe im Bus einen Handschuh verloren."
+  ],
+  "note": [
+    "Er hat eine gute Note in Mathe."
+  ],
+  "lernen": [
+    "Ich muss Deutsch heute noch lernen."
+  ],
+  "wiederholen": [
+    "Können Sie bitte den Satz wiederholen?"
+  ],
+  "bestehen": [
+    "Ich will im Sommer die Prüfung bestehen."
+  ],
+  "fleissig": [
+    "Du bist aber heute fleißig!",
+    "Du bist aber fleißig heute!"
+  ],
+  "sonne": [
+    "Heute scheint die Sonne endlich."
+  ],
+  "schnee": [
+    "Die Kinder spielen im Schnee gern."
+  ],
+  "wind": [
+    "Am Meer ist oft der Wind stark."
+  ],
+  "garten": [
+    "Wir haben hinter dem Haus einen Garten."
+  ],
+  "see": [
+    "Im See schwimmen wir oft im Sommer.",
+    "Im See schwimmen wir im Sommer oft."
+  ],
+  "schwimmbad": [
+    "Im Schwimmbad sind wir oft im Sommer.",
+    "Im Schwimmbad sind wir im Sommer oft."
+  ],
+  "hund": [
+    "Ich gehe in den Park mit dem Hund."
+  ],
+  "musik": [
+    "Beim Kochen höre ich Musik gern."
+  ],
+  "gitarre": [
+    "Mein Bruder spielt Gitarre in einer Band."
+  ],
+  "kino": [
+    "Gehen wir ins Kino heute Abend?"
+  ],
+  "verein": [
+    "Sie spielt Fußball in einem Verein."
+  ],
+  "sport": [
+    "Ich mache Sport zweimal pro Woche."
+  ],
+  "foto": [
+    "Kannst du von uns ein Foto machen?"
+  ],
+  "wandern": [
+    "Am Wochenende gehen wir wandern in den Bergen."
+  ],
+  "markt": [
+    "Samstags kaufe ich auf dem Markt Obst."
+  ],
+  "bezahlen": [
+    "Kann ich mit Karte hier bezahlen?"
+  ],
+  "guenstig": [
+    "Die Wohnung ist günstig und groß."
+  ],
+  "aufraeumen": [
+    "Du musst dein Zimmer noch aufräumen."
+  ],
+  "anrufen": [
+    "Ich muss meine Mutter noch anrufen."
+  ],
+  "oeffnen": [
+    "Darf ich jetzt das Geschenk öffnen?"
+  ],
+  "schliessen": [
+    "Wir müssen leider das Geschäft schließen."
+  ],
+  "benutzen": [
+    "Darf ich dein Handy kurz benutzen?"
+  ],
+  "gluecklich": [
+    "Sie sind sehr glücklich zusammen."
+  ],
+  "muell": [
+    "Kannst du den Müll bitte runterbringen?"
+  ],
+  "ledig": [
+    "Bist du verheiratet oder ledig?"
+  ],
+  "oder": [
+    "Möchtest du Kaffee oder Tee?"
+  ],
+  "zuerst": [
+    "Wir müssen die Karten zuerst kaufen."
+  ],
+  "endlich": [
+    "Morgen beginnt der Urlaub endlich."
+  ],
+  "trotzdem": [
+    "Es regnet, aber trotzdem gehen wir spazieren."
+  ],
+  "ueben": [
+    "Du musst ein bisschen jeden Tag üben."
+  ],
+  "erklaeren": [
+    "Können Sie mir bitte das erklären?"
+  ],
+  "traurig": [
+    "Warum bist du so traurig heute?"
   ]
 }

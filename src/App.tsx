@@ -4,11 +4,11 @@ import { Settings } from "./Settings";
 import {
   BOSS_QUESTIONS, buildBoss, buildDaily, buildPractice, dueWords, MAX_DUE, newWords,
   buildStoryQuiz,
-  type BoardMode, type Mode, type Question, type RoundMode,
+  canPlay, type BoardMode, type Mode, type Question, type RoundMode,
 } from "./lib/session";
 import { currentStreak, dayKey, INTERVALS } from "./lib/srs";
 import { couldNotSave, getProgress, setProgress, useProgress } from "./lib/store";
-import { LEVELS, TOPICS, wordsOf } from "./lib/words";
+import { LEVELS, topicsOf, wordsOf } from "./lib/words";
 import { STORIES, type Story } from "./lib/stories";
 import { levelInfo, topicProgress } from "./lib/xp";
 import { Connect } from "./modes/Connect";
@@ -126,7 +126,10 @@ function Home({ topic, setTopic, start, openStories, openSettings }: {
             {LEVELS.map((l) => {
               const waiting = dueWords(p.cards, today, wordsOf(l)).length;
               return (
-                <button key={l} aria-pressed={p.level === l} onClick={() => setProgress({ ...p, level: l })}>
+                <button key={l} aria-pressed={p.level === l} onClick={() => {
+                  if (topic && !topicsOf(l).includes(topic)) setTopic(null);
+                  setProgress({ ...p, level: l });
+                }}>
                   <b>{l}</b>{waiting > 0 && <span>{waiting} to review</span>}
                 </button>
               );
@@ -158,7 +161,7 @@ function Home({ topic, setTopic, start, openStories, openSettings }: {
 
         <h2>Practise {p.level}</h2>
         <div className="topics" role="group" aria-label="Topic">
-          {[null, ...TOPICS].map((t) => {
+          {[null, ...topicsOf(p.level)].map((t) => {
             const share = Math.round(topicProgress(words.filter((w) => !t || w.topic === t), p.cards) * 100);
             return (
               <button key={t ?? "all"} aria-pressed={topic === t} onClick={() => setTopic(t)}>
@@ -172,11 +175,12 @@ function Home({ topic, setTopic, start, openStories, openSettings }: {
         <div className="modes">
           {MODES.map((m) => {
             const best = m.mode === "race" ? p.bestRace : m.mode === "match" ? p.bestMatch : 0;
+            const playable = canPlay(m.mode, p.level, topic);
             return (
-              <button key={m.mode} onClick={() => start(m.mode)}>
+              <button key={m.mode} disabled={!playable} onClick={() => start(m.mode)}>
                 <span className="pic" aria-hidden="true">{m.sample}</span>
                 <b>{m.title}</b>
-                <span className="muted">{m.text}{best > 0 && `. Best: ${best}`}</span>
+                <span className="muted">{playable ? <>{m.text}{best > 0 && `. Best: ${best}`}</> : "Not for this topic"}</span>
               </button>
             );
           })}

@@ -107,6 +107,9 @@ export function typeLabel(word: Word): string {
     noun: "a naming word (noun)",
     verb: "a doing word (verb)",
     adjective: "a describing word (adjective)",
+    conjunction: "a linking word (conjunction)",
+    adverb: "a word that says how, when or why (adverb)",
+    preposition: "a small word that goes before a noun (preposition)",
   };
   return labels[word.wordType] ?? word.wordType;
 }

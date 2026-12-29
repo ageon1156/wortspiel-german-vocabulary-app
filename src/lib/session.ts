@@ -128,6 +128,16 @@ export function boardWords(
   return picked;
 }
 
+/** Can this game be played with the topic? Some topics have few pictures, or no naming words. */
+export function canPlay(mode: Mode, level: Level, topic: string | null): boolean {
+  const words = wordsOf(level).filter((w) => !topic || w.topic === topic);
+  const fits = {
+    picture: (w: Word) => !!w.image, memory: (w: Word) => !!w.image, connect: (w: Word) => !!w.image,
+    race: (w: Word) => !!w.article, ein: (w: Word) => ein(w).length > 0,
+  }[mode as string] ?? (() => true);
+  return words.filter(fits).length >= 3;
+}
+
 export function buildPractice(
   mode: "picture" | "type" | "race" | "sentence" | "ein", level: Level, topic: string | null, cards: Cards, today: string, rng: Rng = Math.random,
 ): Question[] {

@@ -1,10 +1,9 @@
 import { existsSync } from "node:fs";
 import { expect, it } from "vitest";
 import conflicts from "../../data/picture-conflicts.json";
-import { SYNONYMS, TOPICS, WORDS, getWord, pictureOptions, picturesClash } from "./words";
+import { SYNONYMS, WORDS, getWord, pictureOptions, picturesClash } from "./words";
 
 it("has complete, unique entries", () => {
-  expect(TOPICS).toHaveLength(5);
   expect(new Set(WORDS.map((w) => w.id)).size).toBe(WORDS.length);
   expect(new Set(WORDS.map((w) => w.english)).size, "two words share one English prompt").toBe(WORDS.length);
   for (const w of WORDS) {

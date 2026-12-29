@@ -1,6 +1,6 @@
 # Wortspiel
 
-A German vocabulary game for one learner, with separate A2 and B1 modes (100 words each). It runs in the browser, works offline once
+A German vocabulary game for one learner, with separate A2 and B1 modes (300 words each). It runs in the browser, works offline once
 installed, and saves progress only on your device.
 
 ## Run it
@@ -75,13 +75,15 @@ Add an entry to `data/words.json`:
 - `article` is `null` for words that aren't nouns. `plural` is `null` if there isn't one.
 - `english` must differ from every other word, because Type It asks for it.
 - `image` is an emoji, `"icon:name"` for the file `src/assets/icons/name.svg`, or `null` if the word is hard to picture.
-- A new `topic` appears in both modes by itself. The tests that expect 5 topics with 20 words each then need updating.
+- A new `topic` appears by itself in the mode its words belong to. The tests expect at least 10 words per topic and
+  300 per mode, so update that number in `src/lib/modes.test.ts` when you add words.
+- A game is switched off for a topic that has fewer than 3 words for it, such as Picture Match for "Kleine Wörter".
 
 ### Add a story chapter
 
 Chapters are in `data/stories.json`. Put the vocabulary in square brackets, and add the word's `id` if the
 form is different: `Sie braucht [Butter] und drei [Eier|ei].` Each chapter needs at least 10 marked words from
-its own mode, and three questions. The tests check this, and expect one chapter per topic in each mode.
+its own mode, and three questions. The tests check this, and expect one chapter for each of the first five topics in each mode.
 
 ### Helper files
 
