@@ -6,7 +6,7 @@
   also contains easier words, so I checked the A2 words against it: every article and plural that it gives
   matches. "wehtun" isn't an entry there, and "Schreibtisch" only appears inside example sentences.
 
-The example sentences, translations and pronunciations are my own. No native speaker has checked them.
+The example sentences, stories, translations and pronunciations are my own. No native speaker has checked them.
 The word list itself is copyrighted, so it isn't stored in this repository.
 
 ## B1 words with a catch

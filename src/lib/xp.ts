@@ -6,7 +6,7 @@ import type { Word } from "./words";
 export type Kind = Question["kind"] | "memory" | "connect" | "match";
 
 const XP: Record<Kind, number> = {
-  intro: 2, "pick-picture": 10, "pick-word": 10, meaning: 10, article: 5, ein: 8, type: 15, sentence: 15,
+  intro: 2, "pick-picture": 10, "pick-word": 10, meaning: 10, article: 5, ein: 8, type: 15, sentence: 15, gap: 10, reading: 10,
   memory: 8, connect: 8, match: 5,
 };
 
@@ -18,7 +18,7 @@ const XP: Record<Kind, number> = {
  */
 export const EFFECT: Record<Kind, "full" | "down" | "none"> = {
   intro: "none", "pick-picture": "full", "pick-word": "full", meaning: "full", type: "full",
-  connect: "full", match: "full", article: "down", ein: "none", sentence: "none", memory: "none",
+  connect: "full", match: "full", article: "down", gap: "full", ein: "none", sentence: "none", reading: "none", memory: "none",
 };
 
 /** Mistakes earn nothing, but never cost anything. */

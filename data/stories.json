@@ -1,0 +1,862 @@
+[
+  {
+    "id": "a2-wohnung",
+    "level": "A2",
+    "topic": "Wohnung",
+    "title": "Der falsche Schlüssel",
+    "titleEnglish": "The wrong key",
+    "image": "🔑",
+    "lines": [
+      {
+        "german": "Nora hat endlich eine neue [Wohnung] in Köln.",
+        "english": "Nora finally has a new flat in Cologne."
+      },
+      {
+        "german": "Die [Miete] ist nicht hoch, und die [Küche] ist groß und hell.",
+        "english": "The rent isn't high, and the kitchen is big and bright."
+      },
+      {
+        "german": "Heute möchte sie [umziehen], aber der [Aufzug] ist kaputt.",
+        "english": "Today she wants to move in, but the lift is broken."
+      },
+      {
+        "german": "Also trägt sie alles über die [Treppe] nach oben: einen [Stuhl], eine [Lampe] und zwanzig Kartons.",
+        "english": "So she carries everything up the stairs: a chair, a lamp and twenty boxes."
+      },
+      {
+        "german": "Im dritten Stock steht sie vor der [Tür] und holt den [Schlüssel] aus der Tasche.",
+        "english": "On the third floor she stands in front of the door and takes the key out of her bag."
+      },
+      {
+        "german": "Aber der Schlüssel passt nicht!",
+        "english": "But the key doesn't fit!"
+      },
+      {
+        "german": "Plötzlich geht die Tür auf, und ein Mann mit einem Hund sieht sie an.",
+        "english": "Suddenly the door opens, and a man with a dog looks at her."
+      },
+      {
+        "german": "„Guten Tag“, sagt er. „Das ist meine Wohnung. Ihre Wohnung ist einen Stock höher.“",
+        "english": "“Hello,” he says. “This is my flat. Your flat is one floor up.”"
+      },
+      {
+        "german": "Nora wird rot, aber der Mann lacht. „Ich bin Herr Vogel, Ihr [Nachbar]. Und das ist Bruno.“",
+        "english": "Nora goes red, but the man laughs. “I'm Mr Vogel, your neighbour. And this is Bruno.”"
+      },
+      {
+        "german": "Er nimmt die schwere Lampe und hilft ihr. Bruno nimmt einen Schuh.",
+        "english": "He takes the heavy lamp and helps her. Bruno takes a shoe."
+      },
+      {
+        "german": "Am Abend sitzt Nora auf ihrem [Balkon] und denkt: Hier ist es wirklich [gemütlich].",
+        "english": "In the evening Nora sits on her balcony and thinks: it's really cosy here."
+      }
+    ],
+    "questions": [
+      {
+        "word": "aufzug",
+        "question": "Warum trägt Nora alles über die Treppe?",
+        "answer": "Der Aufzug ist kaputt.",
+        "wrong": [
+          "Sie macht gern Sport.",
+          "Es gibt keinen Aufzug."
+        ],
+        "reason": "Why the stairs? The story says “der Aufzug ist kaputt”: the lift is broken."
+      },
+      {
+        "word": "tuer",
+        "question": "Warum passt der Schlüssel nicht?",
+        "answer": "Nora steht vor der falschen Tür.",
+        "wrong": [
+          "Der Schlüssel ist kaputt.",
+          "Herr Vogel hat ihren Schlüssel."
+        ],
+        "reason": "She is at the wrong door: her own flat is “einen Stock höher”, one floor up."
+      },
+      {
+        "word": "nachbar",
+        "question": "Wer ist Herr Vogel?",
+        "answer": "Noras Nachbar",
+        "wrong": [
+          "Noras Chef",
+          "Noras Vater"
+        ],
+        "reason": "He says so himself: “Ich bin Herr Vogel, Ihr Nachbar”, your neighbour."
+      }
+    ]
+  },
+  {
+    "id": "a2-essen",
+    "level": "A2",
+    "topic": "Essen",
+    "title": "Ein Kuchen für Herrn Vogel",
+    "titleEnglish": "A cake for Mr Vogel",
+    "image": "🍰",
+    "lines": [
+      {
+        "german": "Nora möchte Herrn Vogel danken und backt einen [Kuchen].",
+        "english": "Nora wants to thank Mr Vogel and bakes a cake."
+      },
+      {
+        "german": "Sie braucht [Butter], [Milch] und drei [Eier|ei].",
+        "english": "She needs butter, milk and three eggs."
+      },
+      {
+        "german": "In der Küche findet sie aber nur einen [Apfel], ein Stück [Käse] und eine [Zwiebel].",
+        "english": "But in the kitchen she only finds an apple, a piece of cheese and an onion."
+      },
+      {
+        "german": "Also geht sie schnell in den Supermarkt und kauft alles, auch ein [Brot].",
+        "english": "So she quickly goes to the supermarket and buys everything, including a loaf of bread."
+      },
+      {
+        "german": "Zu Hause stellt sie den Kuchen in den Ofen und trinkt einen [Kaffee].",
+        "english": "At home she puts the cake in the oven and drinks a coffee."
+      },
+      {
+        "german": "Dann ruft ihre Mutter an, und sie reden sehr, sehr lange.",
+        "english": "Then her mother calls, and they talk for a very, very long time."
+      },
+      {
+        "german": "Plötzlich riecht es komisch. Der Kuchen ist schwarz!",
+        "english": "Suddenly there is a strange smell. The cake is black!"
+      },
+      {
+        "german": "Es klingelt. Herr Vogel steht mit einem großen Topf vor der Tür.",
+        "english": "The doorbell rings. Mr Vogel is standing at the door with a big pot."
+      },
+      {
+        "german": "„Ich habe zu viel [Suppe] gekocht“, sagt er. „Haben Sie Hunger?“",
+        "english": "“I've made too much soup,” he says. “Are you hungry?”"
+      },
+      {
+        "german": "Nora holt zwei [Löffel]. Die Suppe ist warm, und das [Fleisch] ist sehr [lecker].",
+        "english": "Nora gets two spoons. The soup is warm, and the meat is very tasty."
+      },
+      {
+        "german": "Und der schwarze Kuchen? Den hat Bruno gefressen. Er war sehr zufrieden.",
+        "english": "And the black cake? Bruno ate it. He was very happy with it."
+      }
+    ],
+    "questions": [
+      {
+        "word": "kuchen",
+        "question": "Warum backt Nora einen Kuchen?",
+        "answer": "Sie möchte Herrn Vogel danken.",
+        "wrong": [
+          "Sie hat heute Geburtstag.",
+          "Ihre Mutter kommt zu Besuch."
+        ],
+        "reason": "The first line says it: “Nora möchte Herrn Vogel danken”, she wants to thank him."
+      },
+      {
+        "word": "kuchen",
+        "question": "Warum ist der Kuchen schwarz?",
+        "answer": "Nora hat zu lange telefoniert.",
+        "wrong": [
+          "Der Ofen ist kaputt.",
+          "Es ist ein Kuchen mit Schokolade."
+        ],
+        "reason": "Her mother calls and they talk “sehr, sehr lange”, so the cake burns."
+      },
+      {
+        "word": "suppe",
+        "question": "Was bringt Herr Vogel mit?",
+        "answer": "Suppe",
+        "wrong": [
+          "Einen Kuchen",
+          "Milch und Eier"
+        ],
+        "reason": "He stands at the door with a pot and says “Ich habe zu viel Suppe gekocht”."
+      }
+    ]
+  },
+  {
+    "id": "a2-arzt",
+    "level": "A2",
+    "topic": "Arzt",
+    "title": "Der beste Arzt",
+    "titleEnglish": "The best doctor",
+    "image": "🤒",
+    "lines": [
+      {
+        "german": "Am Montag wacht Nora auf und fühlt sich sehr [krank].",
+        "english": "On Monday Nora wakes up and feels very ill."
+      },
+      {
+        "german": "Ihr [Kopf] ist heiß, und ihre [Nase] läuft.",
+        "english": "Her head is hot, and her nose is running."
+      },
+      {
+        "german": "Sie hat 39 Grad [Fieber] und starke [Schmerzen|schmerz] im Hals.",
+        "english": "She has a fever of 39 degrees and bad pain in her throat."
+      },
+      {
+        "german": "Sie ruft beim [Arzt] an und bekommt einen [Termin] um elf Uhr.",
+        "english": "She calls the doctor's and gets an appointment at eleven o'clock."
+      },
+      {
+        "german": "„Öffnen Sie bitte den [Mund]“, sagt die Ärztin. „Ah, ich sehe. Sie haben eine [Erkältung].“",
+        "english": "“Please open your mouth,” says the doctor. “Ah, I see. You have a cold.”"
+      },
+      {
+        "german": "Sie schreibt ein [Rezept], und Nora geht damit in die [Apotheke].",
+        "english": "She writes a prescription, and Nora takes it to the pharmacy."
+      },
+      {
+        "german": "„Nehmen Sie dreimal am Tag eine [Tablette]“, sagt der Mann dort, „und bleiben Sie im Bett.“",
+        "english": "“Take one tablet three times a day,” says the man there, “and stay in bed.”"
+      },
+      {
+        "german": "Aber allein im Bett ist es langweilig.",
+        "english": "But it's boring alone in bed."
+      },
+      {
+        "german": "Am Nachmittag klingelt es. Es ist Herr Vogel mit Tee und mit Bruno.",
+        "english": "In the afternoon the doorbell rings. It's Mr Vogel with tea and with Bruno."
+      },
+      {
+        "german": "Bruno springt sofort auf das Bett und legt sich auf Noras [Füße|fuss].",
+        "english": "Bruno jumps straight onto the bed and lies down on Nora's feet."
+      },
+      {
+        "german": "Am nächsten Tag geht es Nora schon besser. „Bruno“, sagt sie, „du bist der beste Arzt.“",
+        "english": "The next day Nora already feels better. “Bruno,” she says, “you're the best doctor.”"
+      }
+    ],
+    "questions": [
+      {
+        "word": "erkaeltung",
+        "question": "Was hat Nora?",
+        "answer": "Eine Erkältung",
+        "wrong": [
+          "Probleme mit den Zähnen",
+          "Ein gebrochenes Bein"
+        ],
+        "reason": "The doctor says “Sie haben eine Erkältung”: you have a cold."
+      },
+      {
+        "word": "tablette",
+        "question": "Wie oft soll Nora eine Tablette nehmen?",
+        "answer": "Dreimal am Tag",
+        "wrong": [
+          "Einmal am Tag",
+          "Nur am Abend"
+        ],
+        "reason": "“Dreimal am Tag” means three times a day."
+      },
+      {
+        "word": "krank",
+        "question": "Wer besucht Nora am Nachmittag?",
+        "answer": "Herr Vogel und Bruno",
+        "wrong": [
+          "Ihre Mutter",
+          "Die Ärztin"
+        ],
+        "reason": "“Es ist Herr Vogel mit Tee und mit Bruno.”"
+      }
+    ]
+  },
+  {
+    "id": "a2-reisen",
+    "level": "A2",
+    "topic": "Reisen",
+    "title": "Der falsche Koffer",
+    "titleEnglish": "The wrong suitcase",
+    "image": "🧳",
+    "lines": [
+      {
+        "german": "Nora fährt in den [Urlaub]. Sie möchte eine Woche ans Meer.",
+        "english": "Nora is going on holiday. She wants to spend a week by the sea."
+      },
+      {
+        "german": "Am [Bahnhof] kauft sie einen Kaffee und eine Zeitung.",
+        "english": "At the station she buys a coffee and a newspaper."
+      },
+      {
+        "german": "Ihr [Zug] soll um neun Uhr [abfahren], aber er hat eine Stunde [Verspätung].",
+        "english": "Her train is supposed to leave at nine o'clock, but it's an hour late."
+      },
+      {
+        "german": "Endlich kommt er. Nora zeigt ihre [Fahrkarte] und stellt ihren [Koffer] neben die Tür.",
+        "english": "At last it comes. Nora shows her ticket and puts her suitcase next to the door."
+      },
+      {
+        "german": "Am Nachmittag ist sie im [Hotel]. Es liegt direkt am [Strand].",
+        "english": "In the afternoon she is at the hotel. It is right on the beach."
+      },
+      {
+        "german": "Sie öffnet den Koffer. Aber was ist das? Ein Anzug und zwanzig Dosen Hundefutter!",
+        "english": "She opens the suitcase. But what's this? A suit and twenty tins of dog food!"
+      },
+      {
+        "german": "„Das ist nicht mein Koffer“, sagt Nora laut.",
+        "english": "“This isn't my suitcase,” Nora says out loud."
+      },
+      {
+        "german": "Da klingelt ihr Handy. Es ist Herr Vogel.",
+        "english": "Then her phone rings. It's Mr Vogel."
+      },
+      {
+        "german": "„Nora, ich bin auch am Meer. Ich war im gleichen Zug, und ich glaube, ich habe Ihren Koffer!“",
+        "english": "“Nora, I'm at the seaside too. I was on the same train, and I think I have your suitcase!”"
+      },
+      {
+        "german": "Eine Stunde später kommt er mit dem [Bus], natürlich zusammen mit Bruno.",
+        "english": "An hour later he arrives by bus, together with Bruno, of course."
+      },
+      {
+        "german": "Dann gehen sie alle an den Strand. Bruno ist besonders glücklich: Sein Essen ist wieder da.",
+        "english": "Then they all go to the beach. Bruno is especially happy: his food is back."
+      }
+    ],
+    "questions": [
+      {
+        "word": "verspaetung",
+        "question": "Wie viel Verspätung hat der Zug?",
+        "answer": "Eine Stunde",
+        "wrong": [
+          "Neun Minuten",
+          "Einen Tag"
+        ],
+        "reason": "“Er hat eine Stunde Verspätung”: it is one hour late. Nine is the time it should leave."
+      },
+      {
+        "word": "koffer",
+        "question": "Was findet Nora im Koffer?",
+        "answer": "Essen für einen Hund",
+        "wrong": [
+          "Ihre Kleidung",
+          "Bücher und Zeitungen"
+        ],
+        "reason": "“Hundefutter” is made of Hund (dog) and Futter (animal food)."
+      },
+      {
+        "word": "koffer",
+        "question": "Wer hat Noras Koffer?",
+        "answer": "Herr Vogel",
+        "wrong": [
+          "Das Hotel",
+          "Ein Mann im Bus"
+        ],
+        "reason": "He was on the same train and says “ich glaube, ich habe Ihren Koffer”."
+      }
+    ]
+  },
+  {
+    "id": "a2-arbeit",
+    "level": "A2",
+    "topic": "Arbeit",
+    "title": "Der verrückte Drucker",
+    "titleEnglish": "The crazy printer",
+    "image": "🖨️",
+    "lines": [
+      {
+        "german": "Nora hat viele [Bewerbungen|bewerbung] geschrieben, und jetzt hat sie endlich eine [Stelle].",
+        "english": "Nora has written lots of job applications, and now she finally has a job."
+      },
+      {
+        "german": "Heute ist ihr erster Tag in der neuen [Firma].",
+        "english": "Today is her first day at the new company."
+      },
+      {
+        "german": "Ihr [Büro] ist klein, aber auf dem [Schreibtisch] steht ein neuer [Computer].",
+        "english": "Her office is small, but there is a new computer on the desk."
+      },
+      {
+        "german": "Ein [Kollege] zeigt ihr alles: die Küche, den Kalender und den alten [Drucker].",
+        "english": "A colleague shows her everything: the kitchen, the calendar and the old printer."
+      },
+      {
+        "german": "„Vorsicht“, sagt er, „der Drucker ist ein bisschen verrückt.“",
+        "english": "“Careful,” he says, “the printer is a bit crazy.”"
+      },
+      {
+        "german": "Um zehn Uhr möchte Nora nur einen [Brief] drucken.",
+        "english": "At ten o'clock Nora just wants to print one letter."
+      },
+      {
+        "german": "Aber der Drucker hört nicht auf! Zehn, fünfzig, hundert Briefe fallen auf den Boden.",
+        "english": "But the printer doesn't stop! Ten, fifty, a hundred letters fall on the floor."
+      },
+      {
+        "german": "Nora nimmt ihr [Handy] und ruft Herrn Vogel an. „Hilfe! Was mache ich jetzt?“",
+        "english": "Nora takes her phone and calls Mr Vogel. “Help! What do I do now?”"
+      },
+      {
+        "german": "„Ganz ruhig“, sagt er. „Ziehen Sie den Stecker.“ Und es funktioniert.",
+        "english": "“Stay calm,” he says. “Pull out the plug.” And it works."
+      },
+      {
+        "german": "In diesem Moment kommt der [Chef] und sieht die vielen Briefe.",
+        "english": "At that moment the boss comes and sees all the letters."
+      },
+      {
+        "german": "Er lacht. „Sie haben den Stecker gezogen? Das wollte ich schon seit Jahren machen!“",
+        "english": "He laughs. “You pulled out the plug? I've wanted to do that for years!”"
+      }
+    ],
+    "questions": [
+      {
+        "word": "drucker",
+        "question": "Was ist das Problem mit dem Drucker?",
+        "answer": "Er druckt zu viele Briefe.",
+        "wrong": [
+          "Er hat kein Papier.",
+          "Er ist zu langsam."
+        ],
+        "reason": "He “hört nicht auf”, doesn't stop: a hundred letters fall on the floor."
+      },
+      {
+        "word": "handy",
+        "question": "Was soll Nora machen?",
+        "answer": "Den Stecker ziehen",
+        "wrong": [
+          "Den Chef rufen",
+          "Nach Hause gehen"
+        ],
+        "reason": "Mr Vogel says “Ziehen Sie den Stecker”: pull out the plug."
+      },
+      {
+        "word": "chef",
+        "question": "Wie findet der Chef das?",
+        "answer": "Er findet es gut.",
+        "wrong": [
+          "Er ist böse.",
+          "Er sagt nichts."
+        ],
+        "reason": "He laughs and says he has wanted to do that “seit Jahren”, for years."
+      }
+    ]
+  },
+  {
+    "id": "b1-wohnung",
+    "level": "B1",
+    "topic": "Wohnung",
+    "title": "Geräusche im Keller",
+    "titleEnglish": "Noises in the cellar",
+    "image": "🏚️",
+    "lines": [
+      {
+        "german": "Als Ida in das alte Haus zog, war der [Vermieter] auffallend freundlich.",
+        "english": "When Ida moved into the old house, the landlord was strikingly friendly."
+      },
+      {
+        "german": "„Die [Heizung] ist neu, und nachts ist es hier sehr ruhig“, sagte er.",
+        "english": "“The heating is new, and it's very quiet here at night,” he said."
+      },
+      {
+        "german": "Doch schon in der ersten Nacht hörte sie einen seltsamen [Lärm].",
+        "english": "But on the very first night she heard a strange noise."
+      },
+      {
+        "german": "Er kam aus dem [Keller], obwohl dort angeblich niemand war.",
+        "english": "It came from the cellar, although supposedly nobody was there."
+      },
+      {
+        "german": "Ida legte sich eine [Decke] um die Schultern und ging leise nach unten.",
+        "english": "Ida put a blanket around her shoulders and went quietly downstairs."
+      },
+      {
+        "german": "Hinter einem alten [Teppich] an der Wand entdeckte sie eine kleine Tür.",
+        "english": "Behind an old carpet on the wall she discovered a small door."
+      },
+      {
+        "german": "Dahinter stand der [Hausmeister] und spülte in aller Ruhe [Geschirr].",
+        "english": "Behind it stood the caretaker, calmly washing the dishes."
+      },
+      {
+        "german": "„Bitte sagen Sie nichts“, flüsterte er. „Seit meinem [Umzug] wohne ich heimlich hier unten.“",
+        "english": "“Please don't say anything,” he whispered. “Since my move I've been living down here in secret.”"
+      },
+      {
+        "german": "„Und warum sind Sie so laut?“, fragte Ida.",
+        "english": "“And why are you so loud?” asked Ida."
+      },
+      {
+        "german": "„Ich suche etwas“, antwortete er. „In dieser [Mauer] soll ein Brief versteckt sein.“",
+        "english": "“I'm looking for something,” he answered. “They say a letter is hidden in this wall.”"
+      },
+      {
+        "german": "In diesem Moment läutete oben die [Klingel]. Es war drei Uhr nachts.",
+        "english": "At that moment the doorbell rang upstairs. It was three o'clock in the morning."
+      }
+    ],
+    "questions": [
+      {
+        "word": "keller",
+        "question": "Woher kam der Lärm?",
+        "answer": "Aus dem Keller",
+        "wrong": [
+          "Vom Dach",
+          "Von der Straße"
+        ],
+        "reason": "“Er kam aus dem Keller”: it came from the cellar. “Er” stands for der Lärm."
+      },
+      {
+        "word": "mauer",
+        "question": "Warum ist der Hausmeister so laut?",
+        "answer": "Er sucht einen Brief in der Mauer.",
+        "wrong": [
+          "Er repariert die Heizung.",
+          "Er hört Musik."
+        ],
+        "reason": "He says “Ich suche etwas” and that a letter is supposed to be hidden in the wall."
+      },
+      {
+        "word": "klingel",
+        "question": "Was passiert am Ende?",
+        "answer": "Jemand klingelt mitten in der Nacht.",
+        "wrong": [
+          "Der Vermieter ruft an.",
+          "Ida findet den Brief."
+        ],
+        "reason": "The doorbell rings at “drei Uhr nachts”, three in the morning."
+      }
+    ]
+  },
+  {
+    "id": "b1-essen",
+    "level": "B1",
+    "topic": "Essen",
+    "title": "Suppe um drei Uhr nachts",
+    "titleEnglish": "Soup at three in the morning",
+    "image": "🍲",
+    "lines": [
+      {
+        "german": "Vor der Tür stand eine alte Frau mit einem riesigen [Topf].",
+        "english": "At the door stood an old woman with a huge pot."
+      },
+      {
+        "german": "„Ich bin Frau Engel aus dem zweiten Stock“, sagte sie. „Wenn ich nicht schlafen kann, koche ich.“",
+        "english": "“I'm Mrs Engel from the second floor,” she said. “When I can't sleep, I cook.”"
+      },
+      {
+        "german": "Alle drei setzten sich an den Tisch, obwohl es für eine [Mahlzeit] eigentlich viel zu früh war.",
+        "english": "All three sat down at the table, although it was really much too early for a meal."
+      },
+      {
+        "german": "In der Suppe waren [Nudeln|nudel], [Karotten|karotte] und sehr viel [Pfeffer].",
+        "english": "In the soup there were noodles, carrots and a great deal of pepper."
+      },
+      {
+        "german": "Sie war so [scharf], dass der Hausmeister weinen musste.",
+        "english": "It was so spicy that the caretaker had to cry."
+      },
+      {
+        "german": "„Es fehlt noch ein [Gewürz]“, sagte Frau Engel, „aber der Name steht nur in einem alten Brief.“",
+        "english": "“One spice is still missing,” said Mrs Engel, “but its name is only in an old letter.”"
+      },
+      {
+        "german": "Ida sah den Hausmeister an. Suchten etwa beide denselben Brief?",
+        "english": "Ida looked at the caretaker. Could they both be looking for the same letter?"
+      },
+      {
+        "german": "„Mein Großvater war Koch“, erzählte Frau Engel. „Sein Rezept war berühmt, aber niemand hat es je gefunden.“",
+        "english": "“My grandfather was a cook,” Mrs Engel told them. “His recipe was famous, but nobody has ever found it.”"
+      },
+      {
+        "german": "Zum Schluss gab es noch eine [Kanne] Tee mit [Honig].",
+        "english": "To finish, there was a pot of tea with honey."
+      },
+      {
+        "german": "Als alle [satt] waren, nahm Ida einen Hammer und ging zurück in den Keller.",
+        "english": "When everyone was full, Ida took a hammer and went back to the cellar."
+      },
+      {
+        "german": "Nach zehn Minuten fiel ein Stein aus der Mauer, und dahinter lag tatsächlich ein Brief.",
+        "english": "After ten minutes a stone fell out of the wall, and behind it there really was a letter."
+      }
+    ],
+    "questions": [
+      {
+        "word": "topf",
+        "question": "Warum kocht Frau Engel in der Nacht?",
+        "answer": "Sie kann nicht schlafen.",
+        "wrong": [
+          "Sie arbeitet in einem Restaurant.",
+          "Sie hat Gäste eingeladen."
+        ],
+        "reason": "She says “Wenn ich nicht schlafen kann, koche ich”: when I can't sleep, I cook."
+      },
+      {
+        "word": "scharf",
+        "question": "Warum muss der Hausmeister weinen?",
+        "answer": "Die Suppe ist sehr scharf.",
+        "wrong": [
+          "Er ist traurig.",
+          "Er hat sich verletzt."
+        ],
+        "reason": "“So scharf, dass …” means so spicy that …"
+      },
+      {
+        "word": "gewuerz",
+        "question": "Warum braucht Frau Engel den Brief?",
+        "answer": "Darin steht der Name eines Gewürzes.",
+        "wrong": [
+          "Darin liegt viel Geld.",
+          "Ihr Großvater hat ihn verloren."
+        ],
+        "reason": "One spice is missing, and its name “steht nur in einem alten Brief”."
+      }
+    ]
+  },
+  {
+    "id": "b1-arzt",
+    "level": "B1",
+    "topic": "Arzt",
+    "title": "Ein kleiner Notfall",
+    "titleEnglish": "A small emergency",
+    "image": "🚑",
+    "lines": [
+      {
+        "german": "„Passen Sie auf!“, rief Frau Engel, aber es war zu spät.",
+        "english": "“Watch out!” cried Mrs Engel, but it was too late."
+      },
+      {
+        "german": "Der schwere Stein war dem Hausmeister auf das [Knie] gefallen.",
+        "english": "The heavy stone had fallen on the caretaker's knee."
+      },
+      {
+        "german": "Die [Wunde] war nicht groß, aber es gab viel [Blut].",
+        "english": "The wound wasn't big, but there was a lot of blood."
+      },
+      {
+        "german": "Ida holte ein [Pflaster], doch das reichte nicht.",
+        "english": "Ida fetched a plaster, but that wasn't enough."
+      },
+      {
+        "german": "„Das ist ein [Notfall]“, sagte sie und rief einen [Krankenwagen].",
+        "english": "“This is an emergency,” she said, and called an ambulance."
+      },
+      {
+        "german": "Im Krankenhaus bekam er zuerst eine [Spritze] gegen die Schmerzen.",
+        "english": "At the hospital he was first given an injection for the pain."
+      },
+      {
+        "german": "Nach der [Untersuchung] sagte die Ärztin: „Sie haben Glück gehabt. Der [Knochen] ist nicht gebrochen.“",
+        "english": "After the examination the doctor said: “You were lucky. The bone isn't broken.”"
+      },
+      {
+        "german": "„Brauche ich eine [Operation]?“, fragte er ängstlich.",
+        "english": "“Do I need an operation?” he asked anxiously."
+      },
+      {
+        "german": "„Nein“, lachte sie, „nur diese [Salbe] und ein paar Tage Ruhe.“",
+        "english": "“No,” she laughed, “just this ointment and a few days of rest.”"
+      },
+      {
+        "german": "Inzwischen hatte Ida den Brief geöffnet, aber ohne ihre [Brille] konnte sie nichts lesen.",
+        "english": "Meanwhile Ida had opened the letter, but without her glasses she couldn't read anything."
+      },
+      {
+        "german": "Also las Frau Engel ihn laut vor: „Das Rezept liegt dort, wo der König geschlafen hat.“",
+        "english": "So Mrs Engel read it aloud: “The recipe lies where the king slept.”"
+      }
+    ],
+    "questions": [
+      {
+        "word": "knie",
+        "question": "Was ist dem Hausmeister passiert?",
+        "answer": "Ein Stein ist auf sein Knie gefallen.",
+        "wrong": [
+          "Er ist von der Treppe gefallen.",
+          "Er hat sich in den Finger geschnitten."
+        ],
+        "reason": "“Der schwere Stein war dem Hausmeister auf das Knie gefallen.”"
+      },
+      {
+        "word": "knochen",
+        "question": "Was sagt die Ärztin nach der Untersuchung?",
+        "answer": "Der Knochen ist nicht gebrochen.",
+        "wrong": [
+          "Er braucht eine Operation.",
+          "Er muss eine Woche bleiben."
+        ],
+        "reason": "She says he was lucky: the bone is “nicht gebrochen”, not broken."
+      },
+      {
+        "word": "brille",
+        "question": "Warum liest Ida den Brief nicht selbst vor?",
+        "answer": "Sie hat ihre Brille nicht dabei.",
+        "wrong": [
+          "Der Brief ist auf Englisch.",
+          "Sie hat Angst."
+        ],
+        "reason": "“Ohne ihre Brille konnte sie nichts lesen”: without her glasses she couldn't read anything."
+      }
+    ]
+  },
+  {
+    "id": "b1-reisen",
+    "level": "B1",
+    "topic": "Reisen",
+    "title": "Die Fahrt zum Schloss",
+    "titleEnglish": "The trip to the castle",
+    "image": "🏰",
+    "lines": [
+      {
+        "german": "„Der König hat doch in dem alten [Schloss] am See geschlafen!“, rief Frau Engel.",
+        "english": "“But the king slept in the old castle by the lake!” cried Mrs Engel."
+      },
+      {
+        "german": "Am Samstag machten sich die drei auf den Weg. Frau Engel fuhr, und zwar schnell.",
+        "english": "On Saturday the three of them set off. Mrs Engel drove, and she drove fast."
+      },
+      {
+        "german": "Auf der [Autobahn] standen sie trotzdem zwei Stunden im [Stau].",
+        "english": "Even so, they were stuck in a traffic jam on the motorway for two hours."
+      },
+      {
+        "german": "Wegen einer [Umleitung] mussten sie danach durch einen dunklen [Wald] fahren.",
+        "english": "Because of a diversion, they then had to drive through a dark forest."
+      },
+      {
+        "german": "Dort platzte plötzlich ein [Reifen].",
+        "english": "There a tyre suddenly burst."
+      },
+      {
+        "german": "Die nächste [Tankstelle] war zehn Kilometer entfernt.",
+        "english": "The nearest petrol station was ten kilometres away."
+      },
+      {
+        "german": "Zum Glück hatte Ida in ihrem [Rucksack] eine Karte und genug Schokolade für alle.",
+        "english": "Luckily Ida had a map in her backpack and enough chocolate for everyone."
+      },
+      {
+        "german": "Zu Fuß gingen sie über eine alte [Brücke] bis zum See.",
+        "english": "They walked over an old bridge to the lake."
+      },
+      {
+        "german": "Das Schloss lag auf einer kleinen [Insel], und die letzte [Fähre] fuhr in fünf Minuten.",
+        "english": "The castle was on a small island, and the last ferry was leaving in five minutes."
+      },
+      {
+        "german": "„Wenn wir sie [verpassen], müssen wir schwimmen!“, rief Ida.",
+        "english": "“If we miss it, we'll have to swim!” cried Ida."
+      },
+      {
+        "german": "Sie rannten los. Der Hausmeister war trotz seines Knies am schnellsten.",
+        "english": "They started running. In spite of his knee, the caretaker was the fastest."
+      }
+    ],
+    "questions": [
+      {
+        "word": "umleitung",
+        "question": "Warum fahren sie durch den Wald?",
+        "answer": "Es gibt eine Umleitung.",
+        "wrong": [
+          "Der Weg ist schöner.",
+          "Frau Engel möchte spazieren gehen."
+        ],
+        "reason": "“Wegen einer Umleitung” means because of a diversion."
+      },
+      {
+        "word": "insel",
+        "question": "Wo liegt das Schloss?",
+        "answer": "Auf einer Insel",
+        "wrong": [
+          "Neben der Autobahn",
+          "Mitten im Wald"
+        ],
+        "reason": "“Das Schloss lag auf einer kleinen Insel.”"
+      },
+      {
+        "word": "faehre",
+        "question": "Warum rennen sie am Ende?",
+        "answer": "Die letzte Fähre fährt gleich ab.",
+        "wrong": [
+          "Es fängt an zu regnen.",
+          "Jemand läuft ihnen nach."
+        ],
+        "reason": "The last ferry leaves in five minutes, and they don't want to miss it."
+      }
+    ]
+  },
+  {
+    "id": "b1-arbeit",
+    "level": "B1",
+    "topic": "Arbeit",
+    "title": "Das geheime Rezept",
+    "titleEnglish": "The secret recipe",
+    "image": "📜",
+    "lines": [
+      {
+        "german": "Das Schloss war gerade eine große [Baustelle], und überall lag [Werkzeug].",
+        "english": "The castle was one big building site at the time, and there were tools everywhere."
+      },
+      {
+        "german": "„Hier dürfen Sie nicht rein“, sagte eine Frau mit Helm.",
+        "english": "“You can't come in here,” said a woman in a helmet."
+      },
+      {
+        "german": "Ida erklärte ihr alles und zeigte ihr den Brief.",
+        "english": "Ida explained everything to her and showed her the letter."
+      },
+      {
+        "german": "Da wurde die Frau neugierig und führte sie in das Schlafzimmer des Königs.",
+        "english": "That made the woman curious, and she led them to the king's bedroom."
+      },
+      {
+        "german": "Unter dem Bett fanden sie einen alten [Ordner], der mit einer Schnur zugebunden war.",
+        "english": "Under the bed they found an old folder that was tied up with string."
+      },
+      {
+        "german": "Frau Engel schnitt die Schnur mit einer [Schere] durch. In dem Ordner lag das Rezept!",
+        "english": "Mrs Engel cut the string with scissors. The recipe was in the folder!"
+      },
+      {
+        "german": "Das geheime Gewürz war ganz einfach: ein bisschen Zimt.",
+        "english": "The secret spice was very simple: a little cinnamon."
+      },
+      {
+        "german": "Ein Jahr später hatten die drei eine eigene kleine [Fabrik] für Suppen.",
+        "english": "A year later the three of them had their own little soup factory."
+      },
+      {
+        "german": "Frau Engel war nun [selbstständig], und der Hausmeister bekam einen [Vertrag] und ein gutes [Gehalt].",
+        "english": "Mrs Engel was now self-employed, and the caretaker got a contract and a good salary."
+      },
+      {
+        "german": "Ida leitete die [Abteilung] für neue Rezepte, obwohl sie keine [Erfahrung] damit hatte.",
+        "english": "Ida ran the department for new recipes, although she had no experience with that."
+      },
+      {
+        "german": "Und wenn nachts um drei jemand klingelt, gibt es noch immer Suppe.",
+        "english": "And if someone rings the bell at three in the morning, there is still soup."
+      }
+    ],
+    "questions": [
+      {
+        "word": "ordner",
+        "question": "Wo haben sie das Rezept gefunden?",
+        "answer": "In einem Ordner unter dem Bett",
+        "wrong": [
+          "In der Küche des Schlosses",
+          "Hinter einem Teppich"
+        ],
+        "reason": "“Unter dem Bett fanden sie einen alten Ordner”, and the recipe was inside it."
+      },
+      {
+        "word": "schere",
+        "question": "Welches Gewürz war das Geheimnis?",
+        "answer": "Zimt",
+        "wrong": [
+          "Pfeffer",
+          "Honig"
+        ],
+        "reason": "“Das geheime Gewürz war ganz einfach: ein bisschen Zimt.” Zimt is cinnamon."
+      },
+      {
+        "word": "fabrik",
+        "question": "Was machen die drei ein Jahr später?",
+        "answer": "Sie produzieren zusammen Suppen.",
+        "wrong": [
+          "Sie renovieren das Schloss.",
+          "Sie arbeiten in einem Hotel."
+        ],
+        "reason": "They have “eine eigene kleine Fabrik für Suppen”, their own little soup factory."
+      }
+    ]
+  }
+]

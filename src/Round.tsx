@@ -8,6 +8,7 @@ import { ArticleRace } from "./modes/ArticleRace";
 import { EinGap } from "./modes/EinGap";
 import { Meaning } from "./modes/Meaning";
 import { PictureMatch } from "./modes/PictureMatch";
+import { Reading, StoryGap } from "./modes/StoryQuiz";
 import { SentenceBuilder } from "./modes/SentenceBuilder";
 import { TypeIt } from "./modes/TypeIt";
 import { Combo, Results, useScore } from "./score";
@@ -17,8 +18,8 @@ export const RACE_SECONDS = 45;
 export const BOSS_GOAL = 8;
 interface Answer { verdict: Verdict; reason: string; picked: string; gain: Gain }
 
-export function Round({ mode, first, onExit, onAgain }: {
-  mode: RoundMode; first: Question[]; onExit: () => void; onAgain?: () => void;
+export function Round({ mode, first, story, onExit, onAgain }: {
+  mode: RoundMode; first: Question[]; story?: string; onExit: () => void; onAgain?: () => void;
 }) {
   const [queue, setQueue] = useState(first);
   const [i, setI] = useState(0);
@@ -42,7 +43,7 @@ export function Round({ mode, first, onExit, onAgain }: {
   const finish = () => {
     setDone(true);
     const { right } = score.now.current;
-    finishRound({ race: race ? right : 0, bossWon: boss && right >= BOSS_GOAL });
+    finishRound({ race: race ? right : 0, bossWon: boss && right >= BOSS_GOAL, story });
   };
   useEffect(() => {
     if (race && left <= 0 && !done && !answer) finish();
@@ -57,8 +58,8 @@ export function Round({ mode, first, onExit, onAgain }: {
       const seen = queue.filter((x) => x.word.id === q.word.id && x.kind === q.kind).length;
       if (seen < 3) setQueue((all) => [...all, retryQuestion(q)]);
     }
-    if (getProgress().autoSpeak)
-      speak(q.kind === "sentence" ? q.word.example : q.kind === "ein" ? q.item.before + q.item.gap + q.item.after : full(q.word));
+    if (getProgress().autoSpeak && q.kind !== "reading")
+      speak(q.kind === "sentence" ? q.word.example : q.kind === "ein" || q.kind === "gap" ? q.item.before + q.item.gap + q.item.after : full(q.word));
   };
 
   const next = () => {
@@ -73,7 +74,7 @@ export function Round({ mode, first, onExit, onAgain }: {
     const { right, graded } = score;
     const won = boss && right >= BOSS_GOAL;
     const title = race ? `${right} right in ${RACE_SECONDS} seconds`
-      : boss ? (won ? "You beat the boss! 🏆" : "The boss got away") : "Round finished";
+      : boss ? (won ? "You beat the boss! 🏆" : "The boss got away") : mode === "story" ? "Chapter finished" : "Round finished";
     const note = race
       ? right > oldBest.current ? "A new personal best." : `Your best is ${oldBest.current}.`
       : boss ? `${right} of ${BOSS_QUESTIONS} right. ${won ? `That includes a ${BOSS_BONUS} XP win bonus.` : `You need ${BOSS_GOAL} to win.`}`
@@ -81,7 +82,7 @@ export function Round({ mode, first, onExit, onAgain }: {
     return (
       <Results title={title} note={note} score={score} bonus={won ? BOSS_BONUS : 0} actions={<>
         {onAgain && <button className="primary" onClick={onAgain}>Play again</button>}
-        <button className={onAgain ? "secondary" : "primary"} onClick={onExit}>Back to start</button>
+        <button className={onAgain ? "secondary" : "primary"} onClick={onExit}>{mode === "story" ? "Back to the chapters" : "Back to start"}</button>
       </>} />
     );
   }
@@ -119,6 +120,8 @@ export function Round({ mode, first, onExit, onAgain }: {
       {q.kind === "meaning" && <Meaning key={key} word={q.word} options={q.options} picked={picked} onAnswer={onAnswer} />}
       {q.kind === "article" && <ArticleRace key={key} word={q.word} picked={picked} onAnswer={onAnswer} />}
       {q.kind === "ein" && <EinGap key={key} word={q.word} item={q.item} picked={picked} onAnswer={onAnswer} />}
+      {q.kind === "gap" && <StoryGap key={key} item={q.item} picked={picked} onAnswer={onAnswer} />}
+      {q.kind === "reading" && <Reading key={key} item={q.item} picked={picked} onAnswer={onAnswer} />}
       {q.kind === "sentence" && <SentenceBuilder key={key} word={q.word} item={q.item} answered={!!answer} onAnswer={onAnswer} />}
       {q.kind === "type" && <TypeIt key={key} word={q.word} prompt={q.prompt} answered={!!answer} onAnswer={onAnswer} />}
 

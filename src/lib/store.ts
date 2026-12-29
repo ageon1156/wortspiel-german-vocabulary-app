@@ -22,12 +22,13 @@ export interface Progress {
   bestMatch: number;
   bossWins: number;
   autoSpeak: boolean;
+  storiesRead: string[];
   /** The word list being played. */
   level: Level;
 }
 
 const empty = (): Progress => ({
-  version: 1, xp: 0, cards: {}, streak: { count: 0, last: null, best: 0 }, bestRace: 0, bestMatch: 0, bossWins: 0, autoSpeak: true, level: "A2",
+  version: 1, xp: 0, cards: {}, streak: { count: 0, last: null, best: 0 }, bestRace: 0, bestMatch: 0, bossWins: 0, autoSpeak: true, level: "A2", storiesRead: [],
 });
 
 const isDay = (v: unknown): v is string => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v);
@@ -54,6 +55,7 @@ export function parseProgress(text: string): Progress {
     },
     bestRace: count(raw.bestRace), bestMatch: count(raw.bestMatch), bossWins: count(raw.bossWins),
     autoSpeak: raw.autoSpeak !== false,
+    storiesRead: Array.isArray(raw.storiesRead) ? raw.storiesRead.filter((s: unknown) => typeof s === "string") : [],
     level: raw.level === "B1" ? "B1" : "A2",
   };
 }
@@ -117,14 +119,15 @@ export function recordAnswer(kind: Kind, word: Word, verdict: Verdict, combo: nu
   return gain;
 }
 
-export interface RoundResult { race?: number; match?: number; bossWon?: boolean }
+export interface RoundResult { race?: number; match?: number; bossWon?: boolean; story?: string }
 
 export const BOSS_BONUS = 30;
 
-export function finishRound({ race = 0, match = 0, bossWon = false }: RoundResult = {}) {
+export function finishRound({ race = 0, match = 0, bossWon = false, story }: RoundResult = {}) {
   setProgress({
     ...state, streak: bumpStreak(state.streak, dayKey()),
     bestRace: Math.max(state.bestRace, race), bestMatch: Math.max(state.bestMatch, match),
+    storiesRead: story && !state.storiesRead.includes(story) ? [...state.storiesRead, story] : state.storiesRead,
     bossWins: state.bossWins + (bossWon ? 1 : 0), xp: state.xp + (bossWon ? BOSS_BONUS : 0),
   });
 }

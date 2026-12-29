@@ -77,6 +77,14 @@ Add an entry to `data/words.json`:
 - `image` is an emoji, `"icon:name"` for the file `src/assets/icons/name.svg`, or `null` if the word is hard to picture.
 - A new `topic` appears in both modes by itself. The tests that expect 5 topics with 20 words each then need updating.
 
+### Add a story chapter
+
+Chapters are in `data/stories.json`. Put the vocabulary in square brackets, and add the word's `id` if the
+form is different: `Sie braucht [Butter] und drei [Eier|ei].` Each chapter needs at least 10 marked words from
+its own mode, and three questions. The tests check this, and expect one chapter per topic in each mode.
+
+### Helper files
+
 Four helper files are optional:
 
 | File | Use it when |
@@ -96,9 +104,11 @@ Run `npm test` afterwards. It catches missing fields, duplicates and helper entr
   most once a day. A wrong answer sends it back to box 1.
 - **"Almost"** (capitals or umlauts) keeps the word in its box and earns half the XP.
 - **der/die/das Race** can move a word down but not up, because it only tests the article.
+- **Stories:** the word questions count like the other games. The questions about what happened only earn XP.
 - **Memory Pairs, Sentence Builder and ein/eine/einen** earn XP but don't move words, because they
   test memory and grammar rather than the word itself.
-- **New words** only come from the daily session, up to 10 a day in each mode.
+- **New words** come from the daily session and from the questions after a story, up to 10 a day in each mode
+  altogether.
 - **XP** never goes down. Three or more right answers in a row earn a combo bonus.
 - **Boss Round** takes the 10 weakest words you have met. 8 right answers win.
 

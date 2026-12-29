@@ -1,5 +1,6 @@
 import { MAX_BOX, NEW_PER_DAY, isDue, type Card, type Cards } from "./srs";
 import { ein, sentence, type EinSentence, type Sentence } from "./sentences";
+import { gapFor, storyWords, type Reading, type Story, type StoryGap } from "./stories";
 import { WORDS, wordsOf, meaningOptions, pictureOptions, picturesClash, shuffle, type Level, type Rng, type Word } from "./words";
 
 export type Question =
@@ -8,11 +9,13 @@ export type Question =
   | { kind: "meaning"; word: Word; options: Word[]; isNew?: false }
   | { kind: "article"; word: Word; isNew?: false }
   | { kind: "ein"; word: Word; item: EinSentence; isNew?: false }
+  | { kind: "gap"; word: Word; item: StoryGap; isNew?: boolean }
+  | { kind: "reading"; word: Word; item: Reading; isNew?: false }
   | { kind: "sentence"; word: Word; item: Sentence; isNew?: false }
   | { kind: "type"; word: Word; prompt: "english" | "picture"; isNew?: false };
 
 /** Modes made of single questions, played in Round.tsx. */
-export type RoundMode = "daily" | "picture" | "type" | "race" | "sentence" | "ein" | "boss";
+export type RoundMode = "daily" | "picture" | "type" | "race" | "sentence" | "ein" | "boss" | "story";
 /** Modes played on a board of pairs. */
 export type BoardMode = "memory" | "connect" | "match";
 export type Mode = RoundMode | BoardMode;
@@ -140,6 +143,28 @@ export function buildPractice(
   return practiceWords(pool.filter((w) => w.image), cards, today, 10, rng).map((word, i) => ({
     kind: i < 5 ? "pick-picture" : "pick-word", word, options: pictureOptions(word, 4, rng),
   }));
+}
+
+export const STORY_GAPS = 7;
+
+/**
+ * After a story: what happened, then its words in their sentences. Words you haven't
+ * met count as new, as long as today's 10 new words aren't used up.
+ */
+export function buildStoryQuiz(story: Story, cards: Cards, today: string, rng: Rng = Math.random): Question[] {
+  let room = Math.max(0, NEW_PER_DAY - wordsOf(story.level).filter((w) => cards[w.id]?.introduced === today).length);
+  // Due words first, then words you haven't met, then the rest.
+  const rank = (w: Word) => (!cards[w.id] ? 1 : isDue(cards[w.id], today) ? 0 : 2);
+  const words = shuffle(storyWords(story), rng).sort((a, b) => rank(a) - rank(b));
+  return [
+    ...story.questions.map((q): Question => ({
+      kind: "reading", word: WORDS.find((w) => w.id === q.word)!,
+      item: { question: q.question, answer: q.answer, options: shuffle([q.answer, ...q.wrong], rng), reason: q.reason },
+    })),
+    ...shuffle(words.slice(0, STORY_GAPS), rng).map((word): Question => ({
+      kind: "gap", word, item: gapFor(story, word, rng), isNew: !cards[word.id] && room-- > 0,
+    })),
+  ];
 }
 
 /** A missed question comes back later in the same round, freshly mixed. */

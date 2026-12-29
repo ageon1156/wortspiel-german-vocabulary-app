@@ -3,23 +3,27 @@ import { BOSS_GOAL, Round, RACE_SECONDS } from "./Round";
 import { Settings } from "./Settings";
 import {
   BOSS_QUESTIONS, buildBoss, buildDaily, buildPractice, dueWords, MAX_DUE, newWords,
+  buildStoryQuiz,
   type BoardMode, type Mode, type Question, type RoundMode,
 } from "./lib/session";
 import { currentStreak, dayKey, INTERVALS } from "./lib/srs";
 import { couldNotSave, getProgress, setProgress, useProgress } from "./lib/store";
 import { LEVELS, TOPICS, wordsOf } from "./lib/words";
+import { STORIES, type Story } from "./lib/stories";
 import { levelInfo, topicProgress } from "./lib/xp";
 import { Connect } from "./modes/Connect";
 import { Memory } from "./modes/Memory";
 import { MATCH_SECONDS, WordMatch } from "./modes/WordMatch";
+import { StoryList, StoryReader } from "./modes/Stories";
 import { Picture } from "./ui";
 
 type Screen =
   | { name: "home" } | { name: "settings" }
-  | { name: "round"; mode: RoundMode; questions: Question[]; id: number }
+  | { name: "round"; mode: RoundMode; questions: Question[]; id: number; story?: string }
+  | { name: "stories" } | { name: "story"; story: Story }
   | { name: "board"; mode: BoardMode; id: number };
 
-const MODES: { mode: Exclude<Mode, "daily" | "boss">; title: string; text: string; sample: string }[] = [
+const MODES: { mode: Exclude<Mode, "daily" | "boss" | "story">; title: string; text: string; sample: string }[] = [
   { mode: "picture", title: "Picture Match", text: "Picture to word, word to picture", sample: "🖼️" },
   { mode: "memory", title: "Memory Pairs", text: "Turn over cards, find the pairs", sample: "🃏" },
   { mode: "connect", title: "Connect", text: "Draw lines from picture to word", sample: "🔗" },
@@ -51,7 +55,7 @@ export function App() {
     scrollTo(0, 0);
   };
 
-  const start = (mode: Mode) => {
+  const start = (mode: Exclude<Mode, "story">) => {
     const id = Date.now();
     if (mode === "memory" || mode === "connect" || mode === "match") return open({ name: "board", mode, id });
     const { cards, level } = getProgress();
@@ -62,21 +66,29 @@ export function App() {
     if (questions.length) open({ name: "round", mode, questions, id });
   };
 
+  if (screen.name === "stories")
+    return <StoryList level={getProgress().level} onExit={exit} onOpen={(story) => open({ name: "story", story })} />;
+  if (screen.name === "story")
+    return <StoryReader story={screen.story} onExit={() => open({ name: "stories" })} onDone={() => open({
+      name: "round", mode: "story", story: screen.story.id, id: Date.now(),
+      questions: buildStoryQuiz(screen.story, getProgress().cards, dayKey()),
+    })} />;
   if (screen.name === "settings") return <Settings onExit={exit} />;
   if (screen.name === "round")
-    return <Round key={screen.id} mode={screen.mode} first={screen.questions} onExit={exit}
-      onAgain={screen.mode === "daily" ? undefined : () => start(screen.mode)} />;
+    return <Round key={screen.id} mode={screen.mode} first={screen.questions} story={screen.story}
+      onExit={screen.mode === "story" ? () => open({ name: "stories" }) : exit}
+      onAgain={screen.mode === "daily" || screen.mode === "story" ? undefined : () => start(screen.mode as Exclude<Mode, "story">)} />;
   if (screen.name === "board") {
     const props = { level: getProgress().level, topic, onExit: exit, onAgain: () => start(screen.mode) };
     if (screen.mode === "memory") return <Memory key={screen.id} {...props} />;
     if (screen.mode === "connect") return <Connect key={screen.id} {...props} />;
     return <WordMatch key={screen.id} {...props} />;
   }
-  return <Home topic={topic} setTopic={setTopic} start={start} openSettings={() => open({ name: "settings" })} />;
+  return <Home topic={topic} setTopic={setTopic} start={start} openStories={() => open({ name: "stories" })} openSettings={() => open({ name: "settings" })} />;
 }
 
-function Home({ topic, setTopic, start, openSettings }: {
-  topic: string | null; setTopic: (t: string | null) => void; start: (m: Mode) => void; openSettings: () => void;
+function Home({ topic, setTopic, start, openStories, openSettings }: {
+  topic: string | null; setTopic: (t: string | null) => void; start: (m: Exclude<Mode, "story">) => void; openStories: () => void; openSettings: () => void;
 }) {
   const p = useProgress();
   const [today, setToday] = useState(dayKey());
@@ -98,6 +110,8 @@ function Home({ topic, setTopic, start, openSettings }: {
   const boxes = INTERVALS.map((_, i) => known.filter((w) => p.cards[w.id].box === i + 1).length);
   const streak = currentStreak(p.streak, today);
   const level = levelInfo(p.xp);
+  const stories = STORIES.filter((s) => s.level === p.level);
+  const nextStory = stories.find((s) => !p.storiesRead.includes(s.id));
   const nothing = due.length + fresh.length === 0;
 
   return (
@@ -135,6 +149,13 @@ function Home({ topic, setTopic, start, openSettings }: {
       {couldNotSave() && <p className="warning" role="alert">This browser isn't letting the app save. Your progress will be lost when you close it.</p>}
 
       <section className="body">
+        <h2>Learn with a story</h2>
+        <button className="storybutton" onClick={openStories}>
+          <span className="pic" aria-hidden="true">{(nextStory ?? stories[0]).image}</span>
+          <span><b lang="de">{nextStory ? nextStory.title : "All chapters read"}</b><br />
+            <span className="muted">{nextStory ? `Chapter ${stories.indexOf(nextStory) + 1} of ${stories.length}` : "Read them again any time"}</span></span>
+        </button>
+
         <h2>Practise {p.level}</h2>
         <div className="topics" role="group" aria-label="Topic">
           {[null, ...TOPICS].map((t) => {
