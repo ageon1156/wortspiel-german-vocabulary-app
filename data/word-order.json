@@ -1,0 +1,109 @@
+{
+  "wohnung": [
+    "Wir suchen in Berlin eine Wohnung."
+  ],
+  "fenster": [
+    "Kannst du das Fenster bitte öffnen?"
+  ],
+  "tuer": [
+    "Mach die Tür bitte zu!"
+  ],
+  "schrank": [
+    "Ich habe für meine Kleidung einen Schrank gekauft."
+  ],
+  "brot": [
+    "Ich esse Brot mit Butter zum Frühstück."
+  ],
+  "ei": [
+    "Ich esse ein Ei jeden Sonntag."
+  ],
+  "apfel": [
+    "Ich nehme einen Apfel zur Arbeit mit.",
+    "Ich nehme zur Arbeit einen Apfel mit."
+  ],
+  "kartoffel": [
+    "Ich brauche für die Suppe noch eine Kartoffel."
+  ],
+  "zwiebel": [
+    "Schneide eine Zwiebel zuerst klein."
+  ],
+  "kuchen": [
+    "Ich backe für Anna einen Kuchen."
+  ],
+  "loeffel": [
+    "Ich brauche für die Suppe einen Löffel."
+  ],
+  "rechnung": [
+    "Können wir die Rechnung bitte haben?"
+  ],
+  "arzt": [
+    "Du brauchst einen Arzt und bist krank."
+  ],
+  "apotheke": [
+    "Gibt es eine Apotheke hier in der Nähe?",
+    "Gibt es hier eine Apotheke in der Nähe?"
+  ],
+  "tablette": [
+    "Nehmen Sie eine Tablette morgens."
+  ],
+  "mund": [
+    "Öffnen Sie den Mund bitte!"
+  ],
+  "fuss": [
+    "Mein Fuß tut weh beim Laufen."
+  ],
+  "erkaeltung": [
+    "Ich bleibe zu Hause und habe eine Erkältung."
+  ],
+  "schmerz": [
+    "Ich habe starke Schmerzen seit gestern."
+  ],
+  "termin": [
+    "Ich möchte für morgen einen Termin."
+  ],
+  "krank": [
+    "Ich kann nicht kommen und bin krank."
+  ],
+  "flughafen": [
+    "Wir fahren zum Flughafen mit dem Taxi."
+  ],
+  "fahrrad": [
+    "Ich fahre zur Schule mit dem Fahrrad."
+  ],
+  "schiff": [
+    "Das Schiff fährt nach Schweden heute."
+  ],
+  "strassenbahn": [
+    "Nehmen Sie bis zum Markt die Straßenbahn."
+  ],
+  "hotel": [
+    "Wir haben am Meer ein Hotel gefunden."
+  ],
+  "strand": [
+    "Im Urlaub liegen wir am Strand gern."
+  ],
+  "ausweis": [
+    "Zeigen Sie mir Ihren Ausweis bitte."
+  ],
+  "urlaub": [
+    "Im August machen wir in Italien Urlaub."
+  ],
+  "computer": [
+    "Ich arbeite am Computer den ganzen Tag."
+  ],
+  "brief": [
+    "Ich schreibe an die Firma einen Brief."
+  ],
+  "stift": [
+    "Hast du für mich einen Stift?"
+  ],
+  "geld": [
+    "Ich spare für eine Reise Geld."
+  ],
+  "buero": [
+    "Sie arbeitet in Köln in einem Büro."
+  ],
+  "bewerbung": [
+    "Ich habe eine Bewerbung gestern geschrieben."
+  ]
+}
